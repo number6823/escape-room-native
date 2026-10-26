@@ -1,0 +1,69 @@
+import React from 'react';
+import { View, Text, Pressable } from 'react-native';
+
+interface RoomHeaderHUDProps {
+    stage: string;
+    title: string;
+    itemCount: number;
+    onOpenInventory: () => void;
+    onOpenHint: () => void;
+    onExitGame?: () => void;
+}
+
+export function RoomHeaderHUD({
+                                  stage,
+                                  title,
+                                  itemCount,
+                                  onOpenInventory,
+                                  onOpenHint,
+                                  onExitGame,
+                              }: RoomHeaderHUDProps) {
+    return (
+        <View className="w-full flex-row items-center justify-between px-2">
+            {/* 좌측: 스테이지 & 방 제목 배지 */}
+            <View className="bg-slate-900/90 border border-slate-700/80 px-3 py-1.5 rounded-xl shadow-lg">
+                <Text className="text-amber-500 text-[10px] font-black tracking-widest">
+                    {stage}
+                </Text>
+                <Text className="text-slate-100 text-xs font-black tracking-wider mt-0.5">
+                    {title}
+                </Text>
+            </View>
+
+            {/* 우측: 나가기 버튼 & 힌트 버튼 & 소지품 버튼 */}
+            <View className="flex-row items-center gap-1.5">
+                {/*  나가기 버튼 */}
+                {onExitGame && (
+                    <Pressable
+                        onPress={onExitGame}
+                        className="flex-row items-center bg-rose-950/80 border border-rose-600/80 px-2.5 py-1.5 rounded-xl active:opacity-75"
+                    >
+                        <Text className="text-rose-300 text-xs font-bold">🚪 나가기</Text>
+                    </Pressable>
+                )}
+
+                {/*  힌트 버튼 */}
+                <Pressable
+                    onPress={onOpenHint}
+                    className="flex-row items-center bg-amber-950/80 border border-amber-600/80 px-2.5 py-1.5 rounded-xl active:opacity-75"
+                >
+                    <Text className="text-amber-300 text-xs font-bold">💡 힌트</Text>
+                </Pressable>
+
+                {/*  소지품 인벤토리 버튼 */}
+                <Pressable
+                    onPress={onOpenInventory}
+                    className="flex-row items-center bg-slate-900/90 border border-slate-700/80 px-2.5 py-1.5 rounded-xl active:opacity-75"
+                >
+                    <Text className="text-xs mr-1">🎒</Text>
+                    <Text className="text-slate-200 text-xs font-bold">소지품</Text>
+                    <View className="ml-1 bg-amber-500/20 border border-amber-500/40 rounded px-1">
+                        <Text className="text-amber-400 text-[10px] font-black">
+                            {itemCount}
+                        </Text>
+                    </View>
+                </Pressable>
+            </View>
+        </View>
+    );
+}

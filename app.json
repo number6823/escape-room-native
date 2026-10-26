@@ -1,11 +1,11 @@
 {
   "expo": {
-    "name": "lecture-forum-native",
-    "slug": "lecture-forum-native",
+    "name": "escape-room-native",
+    "slug": "escape-room-native",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
-    "scheme": "lectureforumnative",
+    "scheme": "escaperoomnative",
     "userInterfaceStyle": "automatic",
     "newArchEnabled": true,
     "ios": {
@@ -38,7 +38,8 @@
             "backgroundColor": "#000000"
           }
         }
-      ]
+      ],
+      "expo-secure-store"
     ],
     "experiments": {
       "typedRoutes": true,
