@@ -1,13 +1,19 @@
-import React from 'react';
+import React, { useState } from 'react';
+import { CinematicSequence } from '@/components/CinematicSequence';
+import { PROLOGUE_PAGES } from '@/constants/story';
+import { TITLE_BACKGROUND } from '@/constants/itemAssets';
 import {
     View,
     Text,
     TextInput,
     Pressable,
     ActivityIndicator,
+    Image,
+    StyleSheet,
 } from 'react-native';
 import { useRouter } from 'expo-router';
 import { useAuthStore } from '@/stores/useAuthStore';
+import { useGameStore } from '@/stores/useGameStore'; // 👈 인벤토리 초기화 스토어 임포트 추가
 import { cn } from '@/utils/cn';
 
 export default function ManorGateAuthScreen() {
@@ -33,17 +39,48 @@ export default function ManorGateAuthScreen() {
     const isPuzzleSolved =
         dialValues[0] === 7 && dialValues[1] === 3 && dialValues[2] === 9;
 
+    // 로그인 성공 → 프롤로그 시네마틱 → 1번 방
+    const [prologueGameId, setPrologueGameId] = useState<number | null>(null);
+
     const handleLoginSuccess = (gameRecordId: number) => {
+        // 🌟 새로운 게임 세션 진입 전, 이전 판에 남아있던 인벤토리와 방 상태 완벽 초기화!
+        useGameStore.getState().resetRoomState();
+
         setTimeout(() => {
-            router.push({
-                pathname: '/room/1' as never,
-                params: { gameRecordId: String(gameRecordId) },
-            });
+            setPrologueGameId(gameRecordId);
         }, 500);
+    };
+
+    const handlePrologueFinish = () => {
+        const id = prologueGameId;
+        setPrologueGameId(null);
+        router.push({
+            pathname: '/room/1' as never,
+            params: { gameRecordId: String(id ?? 10) },
+        });
     };
 
     return (
         <View className="flex-1 bg-game-bg items-center justify-center p-5">
+            <CinematicSequence
+                visible={prologueGameId !== null}
+                pages={PROLOGUE_PAGES}
+                tone="prologue"
+                onFinish={handlePrologueFinish}
+                finishLabel="저택을 둘러본다 ›"
+            />
+
+            {/* 타이틀 배경 이미지 (constants/itemAssets.ts 에 등록한 경우에만 표시) */}
+            {TITLE_BACKGROUND ? (
+                <>
+                    <Image
+                        source={TITLE_BACKGROUND}
+                        style={StyleSheet.absoluteFill}
+                        resizeMode="cover"
+                    />
+                    <View style={[StyleSheet.absoluteFill, { backgroundColor: 'rgba(3,5,8,0.7)' }]} />
+                </>
+            ) : null}
             {/* 상단 저택 타이틀 섹션 */}
             <View className="items-center mb-6">
                 <Text className="text-game-amber text-xs font-extrabold tracking-widest">
@@ -59,7 +96,7 @@ export default function ManorGateAuthScreen() {
 
             {/* 강철 보안 인증 단말기 본체 */}
             <View className="w-full max-w-sm bg-game-terminal rounded-2xl border-4 border-game-borderHard border-b-game-bg border-r-game-bg p-5 shadow-2xl">
-                {/* 상단 모드 전환 탭 (배열 제거 -> 문자열 병합) */}
+                {/* 상단 모드 전환 탭 */}
                 <View className="flex-row mb-4 gap-2">
                     <Pressable
                         className={cn(

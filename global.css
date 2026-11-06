@@ -1,3 +1,22 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* 웹: 화면을 클릭/터치할 때 생기는 텍스트 선택·깜박이는 커서·탭 하이라이트 제거 */
+body,
+#root,
+#root * {
+  -webkit-user-select: none;
+  user-select: none;
+  caret-color: transparent;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* 로그인 입력창만 정상 입력 가능하게 유지 (위 #root * 규칙보다 우선하도록 #root 포함) */
+#root input,
+#root textarea {
+  -webkit-user-select: text !important;
+  user-select: text !important;
+  caret-color: #fbbf24 !important;
+  outline: none;
+}

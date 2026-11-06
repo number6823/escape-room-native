@@ -20,6 +20,19 @@ export interface HintResponse {
     penaltySeconds: number;
 }
 
+export interface GameRecordResponse {
+    gameRecordId: number;
+    email?: string;
+    gameStatus?: 'IN_PROGRESS' | 'SUCCESS' | 'FAILED';
+    clearTimeSeconds?: number;
+    penaltySeconds?: number;
+    totalRecordSeconds?: number;
+    playTime?: number;
+    penaltyTime?: number;
+    startTime?: string;
+    endTime?: string;
+}
+
 export const gameApi = {
     // 1. 퍼즐 정답 제출: POST /rooms/{roomId}/puzzles/{puzzleId}/solve?gameRecordId={id}
     async solvePuzzle(
@@ -84,7 +97,7 @@ export const gameApi = {
         return res.json();
     },
 
-    // 4. 세션 관련 기존 API (필요 시 기존 선언 유지)
+    // 4. 진행 중인 게임 세션 조회
     async getInProgressGame() {
         const token = await tokenStorage.getToken();
         const res = await fetch(`${BASE_URL}/games/in-progress`, {
@@ -94,12 +107,28 @@ export const gameApi = {
         return res.json();
     },
 
+    // 5. 새 게임 시작
     async startGame() {
         const token = await tokenStorage.getToken();
         const res = await fetch(`${BASE_URL}/games`, {
             method: 'POST',
             headers: { ...(token ? { Authorization: `Bearer ${token}` } : {}) },
         });
+        return res.json();
+    },
+
+    // 6. 게임 최종 기록 조회: GET /games/{gameRecordId}
+    async getGameRecord(gameRecordId: number): Promise<GameRecordResponse> {
+        const token = await tokenStorage.getToken();
+        const res = await fetch(`${BASE_URL}/games/${gameRecordId}`, {
+            headers: {
+                ...(token ? { Authorization: `Bearer ${token}` } : {}),
+            },
+        });
+
+        if (!res.ok) {
+            throw new Error(`Get Game Record Error: ${res.status}`);
+        }
         return res.json();
     },
 };

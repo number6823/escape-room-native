@@ -1,150 +1,191 @@
-import React, { useState } from 'react';
+import React, { useMemo, useState } from 'react';
 import { View, Text, Pressable } from 'react-native';
 import { gameEffects } from '@/utils/gameEffects';
 import { cn } from '@/utils/cn';
 
-interface MemoryCard {
-    digit: string;
-    title: string;
-    desc: string;
-    icon: string;
+interface Reagent {
+    key: 'red' | 'blue' | 'yellow';
+    name: string;
+    rgb: [number, number, number];
 }
 
-// 뒤섞인 초기 세 개의 기억 조각 (정답 순서: 4 -> 8 -> 2)
-const INITIAL_MEMORIES: MemoryCard[] = [
-    {
-        digit: '8',
-        title: '지켜야 한다는 다짐',
-        desc: '두 번째 기억 : 흔들리는 집 안에서 누군가를 보호하려 했던 책임감',
-        icon: '🛡️',
-    },
-    {
-        digit: '2',
-        title: '끊어진 그날 밤의 그림자',
-        desc: '세 번째 기억 : 다급한 목소리와 함께 봉인된 마지막 순간',
-        icon: '🌑',
-    },
-    {
-        digit: '4',
-        title: '따뜻했던 어린 날의 손길',
-        desc: '첫 번째 기억 : 어머니의 미소와 함께 남아 있는 가장 오래된 기억',
-        icon: '🧸',
-    },
+// 코드 자릿수 순서 = 적색, 청색, 황색 (연구 일지의 배합 순서)
+const REAGENTS: Reagent[] = [
+    { key: 'red', name: '적색 시약', rgb: [239, 68, 68] },
+    { key: 'blue', name: '청색 시약', rgb: [59, 130, 246] },
+    { key: 'yellow', name: '황색 시약', rgb: [234, 179, 8] },
 ];
 
-const CORRECT_ANSWER = '482';
+const CORRECT_ANSWER = '231';
+const MAX_DROPS = 9;
 
 interface ChemicalMixPuzzleProps {
     onSubmitAnswer: (code: string) => Promise<boolean>;
     onSuccess: () => void;
 }
 
+/** 시약 합성 장치: 연구 일지의 배합식대로 방울 수를 맞춰 합성한다. */
 export function ChemicalMixPuzzle({ onSubmitAnswer, onSuccess }: ChemicalMixPuzzleProps) {
-    const [memories, setMemories] = useState<MemoryCard[]>(INITIAL_MEMORIES);
-    const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
-    const [message, setMessage] = useState('기억 조각 2개를 차례로 터치해 올바른 순서로 배열하세요.');
+    const [drops, setDrops] = useState<number[]>([0, 0, 0]);
+    const [message, setMessage] = useState('연구 일지의 배합식대로 시약을 넣고 합성 장치를 가동하세요.');
     const [isCleared, setIsCleared] = useState(false);
+    const [isBusy, setIsBusy] = useState(false);
 
-    const handleCardPress = async (index: number) => {
-        if (isCleared) return;
+    const total = drops.reduce((a, b) => a + b, 0);
 
-        if (selectedIdx === null) {
-            gameEffects.buttonPress();
-            setSelectedIdx(index);
-            setMessage(`[${memories[index].title}] 선택됨. 위치를 바꿀 기억을 터치하세요.`);
-            return;
-        }
+    // 넣은 방울 비율대로 섞인 용액 색
+    const mixColor = useMemo(() => {
+        if (total === 0) return '#1e293b';
+        const rgb = [0, 1, 2].map((c) =>
+            Math.round(REAGENTS.reduce((sum, r, i) => sum + r.rgb[c] * drops[i], 0) / total)
+        );
+        return `rgb(${rgb[0]},${rgb[1]},${rgb[2]})`;
+    }, [drops, total]);
 
-        if (selectedIdx === index) {
-            gameEffects.buttonPress();
-            setSelectedIdx(null);
-            setMessage('선택을 취소했습니다.');
-            return;
-        }
-
-        // 위치 교환
+    const change = (i: number, delta: number) => {
+        if (isCleared || isBusy) return;
         gameEffects.buttonPress();
-        const nextMemories = [...memories];
-        const temp = nextMemories[selectedIdx];
-        nextMemories[selectedIdx] = nextMemories[index];
-        nextMemories[index] = temp;
+        setDrops((prev) => {
+            const next = [...prev];
+            next[i] = Math.min(MAX_DROPS, Math.max(0, next[i] + delta));
+            return next;
+        });
+    };
 
-        setMemories(nextMemories);
-        setSelectedIdx(null);
-
-        // 정답('482') 판별
-        const currentCode = nextMemories.map((m) => m.digit).join('');
-        if (currentCode === CORRECT_ANSWER) {
-            const isCorrect = await onSubmitAnswer(currentCode);
-            if (isCorrect) {
+    const handleSynthesize = async () => {
+        if (isCleared || isBusy) return;
+        if (total === 0) {
+            setMessage('아직 아무 시약도 넣지 않았습니다.');
+            return;
+        }
+        setIsBusy(true);
+        try {
+            const code = drops.join('');
+            const ok = await onSubmitAnswer(code);
+            if (ok) {
                 gameEffects.unlockSuccess();
                 setIsCleared(true);
-                setMessage('🔓 정답 [482] 일치! 흩어진 [기억의 조각]이 하나로 맞춰졌습니다!');
-                setTimeout(() => {
-                    onSuccess();
-                }, 1300);
+                setMessage('🔓 합성 성공! 용액이 부글거리며 [강산성 용액]으로 변했습니다.');
+                setTimeout(onSuccess, 1300);
             } else {
                 gameEffects.accessDenied();
+                setMessage('용액이 불안정하게 끓어오릅니다. 일지의 배합과 다른 것 같습니다.');
+                setDrops([0, 0, 0]);
             }
-        } else {
-            setMessage(`현재 배열 숫자 [${currentCode}] — 기억의 흐름을 다시 확인해 보세요.`);
+        } finally {
+            setIsBusy(false);
         }
     };
+
+    const fillPercent = Math.min(100, (total / 18) * 100);
 
     return (
         <View className="w-full max-w-[380px] bg-slate-900 border-2 border-cyan-600/80 rounded-2xl p-5 shadow-2xl items-center">
             <View className="flex-row items-center gap-1.5 mb-1">
-                <Text className="text-base">{isCleared ? '🔓' : '🧩'}</Text>
-                <Text className="text-cyan-400 font-black text-sm tracking-wider">
-                    세 개의 기억 [순서 배열]
-                </Text>
+                <Text className="text-base">{isCleared ? '🔓' : '⚗️'}</Text>
+                <Text className="text-cyan-400 font-black text-sm tracking-wider">시약 합성 장치</Text>
             </View>
 
             <Text
                 className={cn(
-                    'text-[11px] text-center mb-4 leading-4 font-medium',
+                    'text-xs text-center mb-4 leading-5 font-medium',
                     isCleared ? 'text-emerald-400 font-bold' : 'text-slate-400'
                 )}
             >
                 {message}
             </Text>
 
-            <View className="w-full gap-2.5">
-                {memories.map((item, idx) => {
-                    const isSelected = selectedIdx === idx;
-                    return (
-                        <Pressable
-                            key={item.digit}
-                            onPress={() => handleCardPress(idx)}
-                            className={cn(
-                                'w-full bg-slate-950 border-2 rounded-xl p-3 flex-row items-center justify-between',
-                                isSelected
-                                    ? 'border-cyan-400 bg-cyan-950/40'
-                                    : 'border-slate-800 active:border-slate-600',
-                                isCleared && 'border-emerald-500 bg-emerald-950/30'
-                            )}
-                        >
-                            <View className="flex-row items-center flex-1 pr-2">
-                                <Text className="text-2xl mr-3">{item.icon}</Text>
-                                <View className="flex-1">
-                                    <Text className="text-slate-100 text-xs font-bold">
-                                        {item.title}
-                                    </Text>
-                                    <Text className="text-slate-400 text-[10px] mt-0.5 leading-4">
-                                        {item.desc}
-                                    </Text>
-                                </View>
-                            </View>
-
-                            <View className="bg-slate-800 border border-slate-700 px-2 py-1 rounded">
-                                <Text className="text-cyan-300 font-mono text-xs font-black">
-                                    #{item.digit}
-                                </Text>
-                            </View>
-                        </Pressable>
-                    );
-                })}
+            {/* 플라스크 */}
+            <View
+                style={{
+                    width: 96,
+                    height: 112,
+                    borderRadius: 18,
+                    borderWidth: 3,
+                    borderColor: '#475569',
+                    backgroundColor: '#0b1220',
+                    overflow: 'hidden',
+                    justifyContent: 'flex-end',
+                    marginBottom: 14,
+                }}
+            >
+                <View style={{ height: `${fillPercent}%`, backgroundColor: mixColor, opacity: 0.9 }} />
+                <Text
+                    style={{
+                        position: 'absolute',
+                        top: 8,
+                        alignSelf: 'center',
+                        color: '#94a3b8',
+                        fontSize: 11,
+                        fontWeight: '700',
+                    }}
+                >
+                    {total} 방울
+                </Text>
             </View>
+
+            {/* 시약 3종 */}
+            <View className="w-full gap-2.5 mb-4">
+                {REAGENTS.map((reagent, i) => (
+                    <View
+                        key={reagent.key}
+                        className="flex-row items-center justify-between bg-slate-950 border border-slate-800 rounded-xl px-3 py-2"
+                    >
+                        <View className="flex-row items-center gap-2">
+                            <View
+                                style={{
+                                    width: 14,
+                                    height: 14,
+                                    borderRadius: 7,
+                                    backgroundColor: `rgb(${reagent.rgb.join(',')})`,
+                                }}
+                            />
+                            <Text style={{ color: '#e2e8f0', fontSize: 13, fontWeight: '700' }}>{reagent.name}</Text>
+                        </View>
+
+                        <View className="flex-row items-center gap-3">
+                            <Pressable
+                                onPress={() => change(i, -1)}
+                                className="w-9 h-9 rounded-lg bg-slate-800 items-center justify-center active:bg-slate-700"
+                            >
+                                <Text style={{ color: '#e2e8f0', fontSize: 18, fontWeight: '900' }}>−</Text>
+                            </Pressable>
+                            <Text
+                                style={{
+                                    color: '#67e8f9',
+                                    fontSize: 20,
+                                    fontWeight: '900',
+                                    width: 22,
+                                    textAlign: 'center',
+                                }}
+                            >
+                                {drops[i]}
+                            </Text>
+                            <Pressable
+                                onPress={() => change(i, 1)}
+                                className="w-9 h-9 rounded-lg bg-slate-800 items-center justify-center active:bg-slate-700"
+                            >
+                                <Text style={{ color: '#e2e8f0', fontSize: 18, fontWeight: '900' }}>＋</Text>
+                            </Pressable>
+                        </View>
+                    </View>
+                ))}
+            </View>
+
+            <Pressable
+                disabled={isCleared || isBusy}
+                onPress={handleSynthesize}
+                className={cn(
+                    'w-full py-3 rounded-xl items-center border',
+                    isCleared
+                        ? 'bg-emerald-700 border-emerald-400'
+                        : 'bg-cyan-700 border-cyan-400 active:bg-cyan-600'
+                )}
+            >
+                <Text style={{ color: 'white', fontWeight: '900', fontSize: 14 }}>
+                    {isCleared ? '합성 완료' : '⚡ 합성 장치 가동'}
+                </Text>
+            </Pressable>
         </View>
     );
 }

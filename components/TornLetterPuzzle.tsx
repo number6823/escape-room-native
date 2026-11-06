@@ -101,22 +101,24 @@ export function TornLetterPuzzle({ onSubmitAnswer, onSuccess }: TornLetterPuzzle
                         <Pressable
                             key={piece.id}
                             onPress={() => handlePiecePress(index)}
-                            className={cn(
-                                'w-full bg-slate-950 border rounded-xl p-3 flex-row items-center justify-between',
-                                isSelected
-                                    ? 'border-amber-400 bg-amber-950/40'
-                                    : 'border-slate-800 active:border-slate-700',
-                                isCleared && 'border-emerald-500 bg-emerald-950/30'
-                            )}
+                            style={{
+                                backgroundColor: isCleared ? '#d1fae5' : '#e8dcc0',
+                                borderLeftWidth: 4,
+                                borderLeftColor: isCleared ? '#10b981' : isSelected ? '#f59e0b' : '#8b6b3a',
+                                borderRadius: 4,
+                                paddingHorizontal: 14,
+                                paddingVertical: 12,
+                                transform: [{ rotate: `${(index % 2 === 0 ? -0.6 : 0.6)}deg` }],
+                                shadowColor: isSelected ? '#f59e0b' : '#000',
+                                shadowOpacity: isSelected ? 0.9 : 0.4,
+                                shadowRadius: isSelected ? 8 : 4,
+                                shadowOffset: { width: 0, height: 2 },
+                                elevation: 4,
+                            }}
                         >
-                            <Text className="text-slate-200 text-xs font-serif leading-5 flex-1 pr-2">
+                            <Text style={{ color: '#3b2a1a', fontSize: 13, lineHeight: 21, fontStyle: 'italic' }}>
                                 {piece.text}
                             </Text>
-                            <View className="bg-slate-800/80 px-2 py-0.5 rounded border border-slate-700">
-                                <Text className="text-[10px] text-amber-300 font-mono font-bold">
-                                    #{piece.id}
-                                </Text>
-                            </View>
                         </Pressable>
                     );
                 })}

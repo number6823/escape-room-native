@@ -6,7 +6,9 @@ interface GameState {
     activeModal: ModalType;
     isSolved: boolean;
     scriptStep: number;
+    usedItems: string[];
 
+    consumeItem: (itemId: string) => void;
     addItem: (item: InventoryItem) => void;
     removeItem: (itemId: string) => void; // 👈 1. 여기에 추가
     setActiveModal: (modal: ModalType) => void;
@@ -20,6 +22,12 @@ export const useGameStore = create<GameState>((set) => ({
     activeModal: 'NONE',
     isSolved: false,
     scriptStep: 0,
+    usedItems: [],
+
+    consumeItem: (itemId) =>
+        set((state) =>
+            state.usedItems.includes(itemId) ? state : { usedItems: [...state.usedItems, itemId] }
+        ),
 
     addItem: (item) =>
         set((state) => {
@@ -38,10 +46,11 @@ export const useGameStore = create<GameState>((set) => ({
     setIsSolved: (solved) => set({ isSolved: solved }),
     setScriptStep: (step) => set({ scriptStep: step }),
 
-    resetRoomState: () =>
-        set({
-            activeModal: 'NONE',
-            isSolved: false,
-            scriptStep: 0,
-        }),
+    resetRoomState: () => set({
+        isSolved: false,
+        activeModal: 'NONE',
+        scriptStep: 0,
+        inventory: [], // 👈 인벤토리 초기화 배열 포함 필수!
+        usedItems: [],
+    }),
 }));

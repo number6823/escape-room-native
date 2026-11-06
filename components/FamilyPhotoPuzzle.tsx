@@ -1,25 +1,26 @@
-import React, { useState } from 'react';
-import { View, Text, Pressable } from 'react-native';
+import React, { useRef, useState } from 'react';
+import { View, Text, Pressable, Animated, Platform } from 'react-native';
 import { gameEffects } from '@/utils/gameEffects';
 import { cn } from '@/utils/cn';
 
 export interface PhotoItem {
+    /** 정답 순서(1~4). 화면에는 노출하지 않는다. */
     id: string;
-    digit: string;
     title: string;
-    year: string;
+    caption: string;
     icon: string;
 }
 
-// 초기 뒤섞인 사진 배치 (시간순으로 정렬하면 1975(7) -> 1985(3) -> 1998(9) -> 2010(1) 순서)
+// 일지의 순서: 결혼(1) → 탄생(2) → 청년(3) → 마지막 사진(4). 초기엔 뒤섞여 있다.
 const INITIAL_PHOTOS: PhotoItem[] = [
-    { id: '3', digit: '9', title: '청년 시절', year: '1998년', icon: '🎓' },
-    { id: '1', digit: '7', title: '부모님의 결혼', year: '1975년', icon: '👰🤵' },
-    { id: '4', digit: '1', title: '마지막 가족사진', year: '2010년', icon: '🏡' },
-    { id: '2', digit: '3', title: '나의 탄생', year: '1985년', icon: '👶' },
+    { id: '3', title: '청년 시절', caption: '교복을 입고 훌쩍 자란 날', icon: '🎓' },
+    { id: '1', title: '부모님의 결혼', caption: '두 사람이 하나가 되던 날', icon: '💍' },
+    { id: '4', title: '마지막 가족사진', caption: '우리가 함께 찍은 마지막', icon: '🏡' },
+    { id: '2', title: '나의 탄생', caption: '세상에 태어나 처음 웃던 날', icon: '👶' },
 ];
 
-const CORRECT_ANSWER = '7391';
+const CORRECT_ANSWER = '1234';
+const useNative = Platform.OS !== 'web';
 
 interface FamilyPhotoPuzzleProps {
     onSubmitAnswer: (code: string) => Promise<boolean>;
@@ -29,13 +30,19 @@ interface FamilyPhotoPuzzleProps {
 export function FamilyPhotoPuzzle({ onSubmitAnswer, onSuccess }: FamilyPhotoPuzzleProps) {
     const [photos, setPhotos] = useState<PhotoItem[]>(INITIAL_PHOTOS);
     const [selectedIdx, setSelectedIdx] = useState<number | null>(null);
-    const [message, setMessage] = useState<string>('사진 2장을 차례로 터치해 시간 순서대로 정렬하세요.');
+    const [message, setMessage] = useState<string>('일지에 적힌 순서대로 사진 2장을 차례로 터치해 자리를 바꾸세요.');
     const [isCleared, setIsCleared] = useState(false);
+    const scales = useRef([0, 1, 2, 3].map(() => new Animated.Value(1))).current;
+
+    // 자리가 바뀐 두 액자가 살짝 튀어 오르는 효과
+    const bump = (i: number) => {
+        scales[i].setValue(0.86);
+        Animated.spring(scales[i], { toValue: 1, friction: 4, tension: 120, useNativeDriver: useNative }).start();
+    };
 
     const handlePhotoPress = async (index: number) => {
         if (isCleared) return;
 
-        // 1. 첫 번째 사진 선택
         if (selectedIdx === null) {
             gameEffects.buttonPress();
             setSelectedIdx(index);
@@ -43,7 +50,6 @@ export function FamilyPhotoPuzzle({ onSubmitAnswer, onSuccess }: FamilyPhotoPuzz
             return;
         }
 
-        // 2. 같은 사진 다시 터치 시 선택 취소
         if (selectedIdx === index) {
             gameEffects.buttonPress();
             setSelectedIdx(null);
@@ -51,25 +57,25 @@ export function FamilyPhotoPuzzle({ onSubmitAnswer, onSuccess }: FamilyPhotoPuzz
             return;
         }
 
-        // 3. 사진 위치 교환 (Swap) 및 조작 효과음
         gameEffects.buttonPress();
         const nextPhotos = [...photos];
         const temp = nextPhotos[selectedIdx];
         nextPhotos[selectedIdx] = nextPhotos[index];
         nextPhotos[index] = temp;
+        bump(selectedIdx);
+        bump(index);
 
         setPhotos(nextPhotos);
         setSelectedIdx(null);
 
-        // 4. 정렬된 사진들의 모서리 암호 숫자 조합 (예: 7, 3, 9, 1 순서가 되면 '7391')
-        const currentAnswerCode = nextPhotos.map((p) => p.digit).join('');
+        const currentCode = nextPhotos.map((p) => p.id).join('');
 
-        if (currentAnswerCode === CORRECT_ANSWER) {
-            const isCorrect = await onSubmitAnswer(currentAnswerCode);
+        if (currentCode === CORRECT_ANSWER) {
+            const isCorrect = await onSubmitAnswer(currentCode);
             if (isCorrect) {
                 gameEffects.unlockSuccess();
                 setIsCleared(true);
-                setMessage('🔓 철컥! 액자가 맞춰지며 홈 뒤에서 [오래된 사진첩]이 떨어졌습니다!');
+                setMessage('🔓 철컥! 액자 뒤 숨겨진 칸에서 [마스터 열쇠]가 떨어졌습니다!');
                 setTimeout(() => {
                     onSuccess();
                 }, 1300);
@@ -77,62 +83,76 @@ export function FamilyPhotoPuzzle({ onSubmitAnswer, onSuccess }: FamilyPhotoPuzz
                 gameEffects.accessDenied();
             }
         } else {
-            setMessage('순서가 아직 맞지 않습니다. 과거부터 현재 순으로 맞춰보세요.');
+            setMessage('아직 일지의 순서와 맞지 않습니다. 어머니의 편지를 다시 떠올려 보세요.');
         }
     };
 
     return (
         <View className="w-full max-w-[380px] bg-slate-900 border-2 border-amber-800/80 rounded-2xl p-5 shadow-2xl items-center">
-            {/* 타이틀 헤더 */}
             <View className="flex-row items-center gap-1.5 mb-1">
                 <Text className="text-base">{isCleared ? '🔓' : '🖼️'}</Text>
                 <Text className="text-amber-400 font-black text-sm tracking-widest">
-                    가족사진의 시간 [암호 정렬]
+                    가족사진의 시간 [순서 정렬]
                 </Text>
             </View>
 
-            {/* 상태 가이드 메시지 */}
             <Text
                 className={cn(
-                    'text-[11px] text-center mb-4 leading-4 font-medium',
+                    'text-xs text-center mb-4 leading-5 font-medium',
                     isCleared ? 'text-emerald-400 font-bold' : 'text-slate-400'
                 )}
             >
                 {message}
             </Text>
 
-            {/* 2x2 격자 사진 배치 */}
+            {/* 2x2 액자 — 왼쪽 위부터 오른쪽으로 읽는 순서가 곧 배열 순서 */}
             <View className="w-full flex-row flex-wrap justify-between gap-y-3">
                 {photos.map((photo, index) => {
                     const isSelected = selectedIdx === index;
-
                     return (
-                        <Pressable
-                            key={photo.id}
-                            onPress={() => handlePhotoPress(index)}
-                            className={cn(
-                                'w-[48%] bg-slate-950 border-2 rounded-xl p-3 items-center justify-center relative',
-                                isSelected
-                                    ? 'border-amber-400 bg-amber-950/50'
-                                    : 'border-slate-800 active:border-slate-600',
-                                isCleared && 'border-emerald-500 bg-emerald-950/40'
-                            )}
-                        >
-                            {/* 모서리에 숨겨진 암호 숫자 표시 */}
-                            <View className="absolute top-2 right-2 bg-slate-800/80 border border-slate-700 rounded px-1.5 py-0.5">
-                                <Text className="text-[10px] text-amber-300 font-mono font-bold">
-                                    #{photo.digit}
+                        <Animated.View key={photo.id} style={{ width: '48%', transform: [{ scale: scales[index] }] }}>
+                            <Pressable
+                                onPress={() => handlePhotoPress(index)}
+                                style={{
+                                    backgroundColor: isCleared ? '#d1fae5' : '#e6d8b8',
+                                    borderWidth: 3,
+                                    borderColor: isCleared ? '#10b981' : isSelected ? '#f59e0b' : '#7c5a2c',
+                                    borderRadius: 6,
+                                    padding: 8,
+                                    paddingBottom: 12,
+                                    shadowColor: isSelected ? '#f59e0b' : '#000',
+                                    shadowOpacity: isSelected ? 0.9 : 0.5,
+                                    shadowRadius: isSelected ? 10 : 6,
+                                    shadowOffset: { width: 0, height: 3 },
+                                    elevation: 6,
+                                }}
+                            >
+                                {/* 사진 영역 (세피아) */}
+                                <View
+                                    style={{
+                                        height: 64,
+                                        backgroundColor: '#3b2a1a',
+                                        alignItems: 'center',
+                                        justifyContent: 'center',
+                                    }}
+                                >
+                                    <Text style={{ fontSize: 30, opacity: 0.9 }}>{photo.icon}</Text>
+                                    <View style={{ position: 'absolute', top: 3, left: 4 }}>
+                                        <Text style={{ fontSize: 10, color: '#d6b97b', fontWeight: '800' }}>
+                                            {index + 1}
+                                        </Text>
+                                    </View>
+                                </View>
+                                <Text
+                                    style={{ color: '#3b2a1a', fontSize: 12, fontWeight: '800', textAlign: 'center', marginTop: 8 }}
+                                >
+                                    {photo.title}
                                 </Text>
-                            </View>
-
-                            <Text className="text-3xl mb-1 mt-1">{photo.icon}</Text>
-                            <Text className="text-slate-200 text-xs font-bold text-center">
-                                {photo.title}
-                            </Text>
-                            <Text className="text-amber-500/80 text-[10px] font-mono mt-0.5">
-                                {photo.year}
-                            </Text>
-                        </Pressable>
+                                <Text style={{ color: '#6b5230', fontSize: 10, textAlign: 'center', marginTop: 2 }}>
+                                    {photo.caption}
+                                </Text>
+                            </Pressable>
+                        </Animated.View>
                     );
                 })}
             </View>

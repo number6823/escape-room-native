@@ -1,34 +1,87 @@
-import React, { useEffect, useRef } from 'react';
-import { View, Text, Animated } from 'react-native';
+import React, { useEffect, useRef, useState } from 'react';
+import { View, Text, Animated, Platform } from 'react-native';
 import { SpeakerType } from '@/types/gameType';
-import { cn } from '@/utils/cn';
 
 interface StoryDialogProps {
     speaker: string;
     text: string;
     type: SpeakerType;
+    /** 타자기 출력이 끝났을 때 호출 */
     onComplete?: () => void;
+    /** 현재 대사 위치 표시용 (선택) */
+    index?: number;
+    total?: number;
 }
 
-export function StoryDialog({ speaker, text, type }: StoryDialogProps) {
-    const isMemory = type === 'MEMORY';
+const TYPE_STYLE: Record<
+    SpeakerType,
+    { badgeBg: string; badgeBorder: string; badgeText: string; bodyText: string; accent: string; italic?: boolean }
+> = {
+    MONOLOGUE: {
+        badgeBg: 'rgba(8,47,73,0.6)',
+        badgeBorder: 'rgba(56,189,248,0.7)',
+        badgeText: '#38bdf8',
+        bodyText: '#e2e8f0',
+        accent: '#38bdf8',
+    },
+    CLUE: {
+        badgeBg: 'rgba(69,26,3,0.6)',
+        badgeBorder: 'rgba(251,191,36,0.75)',
+        badgeText: '#fbbf24',
+        bodyText: '#fef3c7',
+        accent: '#fbbf24',
+    },
+    MEMORY: {
+        badgeBg: 'rgba(80,7,36,0.55)',
+        badgeBorder: 'rgba(244,114,182,0.7)',
+        badgeText: '#f472b6',
+        bodyText: '#fbcfe8',
+        accent: '#f472b6',
+        italic: true,
+    },
+    FLASHBACK: {
+        badgeBg: 'rgba(30,27,75,0.6)',
+        badgeBorder: 'rgba(165,180,252,0.7)',
+        badgeText: '#a5b4fc',
+        bodyText: '#c7d2fe',
+        accent: '#a5b4fc',
+        italic: true,
+    },
+};
 
-    // 터치 안내 텍스트 깜빡임 애니메이션
+const CHAR_DELAY_MS = 28;
+const useNative = Platform.OS !== 'web';
+
+export function StoryDialog({ speaker, text, type, onComplete, index, total }: StoryDialogProps) {
+    const style = TYPE_STYLE[type] ?? TYPE_STYLE.MONOLOGUE;
+    const [shown, setShown] = useState(0);
+    const done = shown >= text.length;
     const blinkAnim = useRef(new Animated.Value(0.4)).current;
+    const fadeAnim = useRef(new Animated.Value(0)).current;
+    const onCompleteRef = useRef(onComplete);
+    onCompleteRef.current = onComplete;
+
+    // 대사가 바뀌면 처음부터 다시 타이핑
+    useEffect(() => {
+        setShown(0);
+        fadeAnim.setValue(0);
+        Animated.timing(fadeAnim, { toValue: 1, duration: 260, useNativeDriver: useNative }).start();
+    }, [text, fadeAnim]);
+
+    useEffect(() => {
+        if (shown >= text.length) {
+            if (text.length > 0) onCompleteRef.current?.();
+            return;
+        }
+        const t = setTimeout(() => setShown((s) => s + 1), CHAR_DELAY_MS);
+        return () => clearTimeout(t);
+    }, [shown, text]);
 
     useEffect(() => {
         const loop = Animated.loop(
             Animated.sequence([
-                Animated.timing(blinkAnim, {
-                    toValue: 1,
-                    duration: 750,
-                    useNativeDriver: true,
-                }),
-                Animated.timing(blinkAnim, {
-                    toValue: 0.3,
-                    duration: 750,
-                    useNativeDriver: true,
-                }),
+                Animated.timing(blinkAnim, { toValue: 1, duration: 750, useNativeDriver: useNative }),
+                Animated.timing(blinkAnim, { toValue: 0.3, duration: 750, useNativeDriver: useNative }),
             ])
         );
         loop.start();
@@ -36,39 +89,61 @@ export function StoryDialog({ speaker, text, type }: StoryDialogProps) {
     }, [blinkAnim]);
 
     return (
-        <View className="w-full bg-slate-950/90 border border-game-border rounded-xl p-3.5 shadow-2xl">
-            {/* 상단: 화자 뱃지 & 우측 터치 안내 */}
-            <View className="flex-row items-center justify-between mb-1.5">
+        <Animated.View
+            style={{
+                opacity: fadeAnim,
+                width: '100%',
+                backgroundColor: 'rgba(3,5,8,0.88)',
+                borderWidth: 1,
+                borderColor: 'rgba(148,163,184,0.25)',
+                borderLeftWidth: 3,
+                borderLeftColor: style.accent,
+                borderRadius: 14,
+                paddingHorizontal: 16,
+                paddingVertical: 14,
+            }}
+        >
+            <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
                 <View
-                    className={cn(
-                        'px-2 py-0.5 rounded border',
-                        isMemory
-                            ? 'bg-pink-950/60 border-pink-500/80'
-                            : 'bg-sky-950/60 border-game-cyan/80'
-                    )}
+                    style={{
+                        paddingHorizontal: 8,
+                        paddingVertical: 2,
+                        borderRadius: 6,
+                        borderWidth: 1,
+                        backgroundColor: style.badgeBg,
+                        borderColor: style.badgeBorder,
+                    }}
                 >
-                    <Text
-                        className={cn(
-                            'text-[10px] font-black',
-                            isMemory ? 'text-pink-400' : 'text-game-cyan'
-                        )}
-                    >
+                    <Text style={{ fontSize: 11, fontWeight: '900', color: style.badgeText, letterSpacing: 0.5 }}>
                         {speaker}
                     </Text>
                 </View>
-
-                {/* 사용자가 터치할 수 있음을 알려주는 인디케이터 */}
-                <Animated.View style={{ opacity: blinkAnim }}>
-                    <Text className="text-[10px] text-slate-400 font-bold">
-                        터치하여 계속 💬
+                {total && total > 1 && index !== undefined ? (
+                    <Text style={{ fontSize: 10, color: '#64748b', fontWeight: '700' }}>
+                        {index + 1} / {total}
                     </Text>
-                </Animated.View>
+                ) : null}
             </View>
 
-            {/* 본문 텍스트 */}
-            <Text className="text-slate-200 text-xs font-medium leading-5">
-                {text}
+            <Text
+                style={{
+                    color: style.bodyText,
+                    fontSize: 14,
+                    lineHeight: 23,
+                    fontStyle: style.italic ? 'italic' : 'normal',
+                    minHeight: 46,
+                }}
+            >
+                {text.slice(0, shown)}
             </Text>
-        </View>
+
+            <View style={{ alignItems: 'flex-end', marginTop: 6, minHeight: 14 }}>
+                {done ? (
+                    <Animated.Text style={{ opacity: blinkAnim, fontSize: 10, color: '#94a3b8', fontWeight: '700' }}>
+                        터치하여 계속 ▼
+                    </Animated.Text>
+                ) : null}
+            </View>
+        </Animated.View>
     );
 }

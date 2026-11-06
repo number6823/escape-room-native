@@ -3,7 +3,7 @@ import { type DimensionValue } from 'react-native';
 // 1. 방 안에서 열 수 있는 모든 모달 창 규격
 export type ModalType = 'NONE' | 'INSPECT' | 'PUZZLE' | 'INVENTORY' | 'CUSTOM';
 
-export type SpeakerType = 'MONOLOGUE' | 'CLUE' | 'MEMORY';
+export type SpeakerType = 'MONOLOGUE' | 'CLUE' | 'MEMORY' | 'FLASHBACK';
 
 export interface ScriptItem {
     speaker: string;

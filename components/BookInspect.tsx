@@ -23,7 +23,7 @@ export function BookInspect() {
             </View>
 
             <Text className="text-amber-400/90 text-[11px] text-center mt-1">
-                💡 사진을 시간순으로 배열하여 숨겨진 4자리 숫자를 찾으세요.
+                💡 벽의 가족사진을 위 순서대로 왼쪽 위부터 배열하세요.
             </Text>
         </View>
     );

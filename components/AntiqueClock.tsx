@@ -34,21 +34,31 @@ export const AntiqueClock: React.FC<AntiqueClockProps> = ({
                     <Text className="absolute bottom-1 text-amber-500 font-serif font-black text-xs">VI</Text>
                     <Text className="absolute left-2 text-amber-500 font-serif font-black text-xs">IX</Text>
 
-                    {/* 멈춘 시침 (10시 방향으로 300도 회전 고정) */}
+                    {/* 멈춘 시침: 10시 15분 → 307.5도. 중심 기준 회전하는 전체 크기 래퍼 안에 바늘을 위쪽으로 그린다 */}
                     <View
-                        className="absolute w-1.5 h-12 bg-amber-400 rounded-full origin-bottom"
                         style={{
-                            transform: [{ translateY: -24 }, { rotate: '300deg' }],
+                            position: 'absolute',
+                            width: 176,
+                            height: 176,
+                            alignItems: 'center',
+                            transform: [{ rotate: '307.5deg' }],
                         }}
-                    />
+                    >
+                        <View style={{ marginTop: 40, width: 6, height: 48, borderRadius: 3, backgroundColor: '#fbbf24' }} />
+                    </View>
 
-                    {/* 멈춘 분침 (15분 방향 = 3시 = 90도 회전 고정) */}
+                    {/* 멈춘 분침: 15분 → 90도 */}
                     <View
-                        className="absolute w-1 h-16 bg-amber-200 rounded-full origin-bottom"
                         style={{
-                            transform: [{ translateY: -32 }, { rotate: '90deg' }],
+                            position: 'absolute',
+                            width: 176,
+                            height: 176,
+                            alignItems: 'center',
+                            transform: [{ rotate: '90deg' }],
                         }}
-                    />
+                    >
+                        <View style={{ marginTop: 20, width: 4, height: 68, borderRadius: 2, backgroundColor: '#fde68a' }} />
+                    </View>
 
                     {/* 시계 중앙 황동 피벗 핀 */}
                     <View className="w-4 h-4 rounded-full bg-amber-400 border-2 border-amber-900 z-10 shadow" />
@@ -58,10 +68,10 @@ export const AntiqueClock: React.FC<AntiqueClockProps> = ({
             {/* 시계 상태 텍스트 안내 */}
             <View className="mt-5 items-center">
                 <Text className="text-game-gold font-bold text-sm tracking-wider">
-                    금간 유리 틈으로 보이는 바늘: [ 10 : 15 ]
+                    금간 유리 너머, 바늘이 멈춰 있다
                 </Text>
                 <Text className="text-slate-400 text-xs mt-1">
-                    태엽이 멈춘 채 특정 시각을 영구히 가리키고 있다.
+                    짧은 바늘과 긴 바늘이 가리키는 시각을 읽어 보자. 숫자 네 자리가 될 것 같다.
                 </Text>
             </View>
         </View>
