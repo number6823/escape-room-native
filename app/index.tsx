@@ -162,6 +162,9 @@ export default function ManorGateAuthScreen() {
                         <Text className="text-game-gold text-xs font-bold mb-2.5">
                             🔒 아버지의 일지 암호: [ {dialValues[0]} - {dialValues[1]} - {dialValues[2]} ]
                         </Text>
+                        <Text className="text-slate-400 text-[11px] italic text-center mb-2.5 leading-4">
+                            일지 첫 줄 — &quot;일곱 번 닫고, 세 번 잠그고, 아홉 번 확인했다.&quot;
+                        </Text>
 
                         <View className="flex-row gap-3 mb-2">
                             {[0, 1, 2].map((i) => (
@@ -186,7 +189,7 @@ export default function ManorGateAuthScreen() {
                         >
                             {isPuzzleSolved
                                 ? '🟢 동기화 성공: 등록 레버 해제됨'
-                                : '🔴 상태: 보안 다이얼 잠김 (정답: 7-3-9)'}
+                                : '🔴 상태: 보안 다이얼 잠김'}
                         </Text>
                     </View>
                 )}

@@ -49,7 +49,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
             statusMsg:
                 mode === 'LOGIN'
                     ? 'SYSTEM READY : 기존 실험체 코드로 접속합니다.'
-                    : 'RESTRICTED : 일지 암호(7-3-9)를 맞추고 닉네임(2자↑), 비밀번호(8자↑)를 입력하십시오.',
+                    : 'RESTRICTED : 일지의 암호를 맞추고 닉네임(2자↑), 비밀번호(8자↑)를 입력하십시오.',
         });
     },
 
@@ -108,7 +108,7 @@ export const useAuthStore = create<AuthState>((set, get) => ({
             const isPuzzleSolved = dialValues[0] === 7 && dialValues[1] === 3 && dialValues[2] === 9;
             if (!isPuzzleSolved) {
                 gameEffects.accessDenied();
-                set({ isError: true, statusMsg: 'LOCKED : 다이얼 일지 암호(7-3-9)가 일치하지 않습니다.' });
+                set({ isError: true, statusMsg: 'LOCKED : 다이얼 일지 암호가 일치하지 않습니다. 일지 첫 줄을 다시 읽어 보세요.' });
                 return;
             }
         }

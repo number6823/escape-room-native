@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { View, Text, Pressable, Animated } from 'react-native';
+import { View, Text, Pressable, Alert, Platform } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { RoomBackdrop } from '@/components/RoomBackdrop';
 import { ROOM_BACKGROUNDS } from '@/constants/roomAssets';
@@ -148,6 +148,21 @@ export default function DynamicRoomScreen() {
         }
     };
 
+    // 실수로 나가는 것을 막는 확인창 (웹은 confirm, 앱은 Alert)
+    const confirmExit = () => {
+        const message = '메인 화면으로 나가시겠습니까?';
+        if (Platform.OS === 'web') {
+            if (typeof window !== 'undefined' && window.confirm(message)) {
+                router.replace('/');
+            }
+            return;
+        }
+        Alert.alert('나가기', message, [
+            { text: '계속 플레이', style: 'cancel' },
+            { text: '나가기', style: 'destructive', onPress: () => router.replace('/') },
+        ]);
+    };
+
     const handleHotspotPress = (targetModal: ModalType) => {
         setActiveModal(targetModal);
         if (targetModal === 'INSPECT' && !isSolved && scriptStep === 0 && roomConfig.scripts.length > 1) {
@@ -244,11 +259,8 @@ export default function DynamicRoomScreen() {
                             title={roomConfig.title}
                             itemCount={inventory.length}
                             onOpenInventory={() => setActiveModal('INVENTORY')}
-                            onOpenHint={() => {
-                                handleRequestHint();
-                                setIsHintModalOpen(true);
-                            }}
-                            onExitGame={() => router.replace('/')}
+                            onOpenHint={() => setIsHintModalOpen(true)}
+                            onExitGame={confirmExit}
                         />
                     </View>
 

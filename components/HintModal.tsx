@@ -47,6 +47,21 @@ export function HintModal({
                             <Text className="text-rose-400 text-[11px] text-right font-medium">
                                 ⚠️ 패널티 누적: +{hintData.penaltySeconds}초
                             </Text>
+                            {hintData.hintLevel < 3 && (
+                                <Pressable
+                                    disabled={loading}
+                                    onPress={onRequestHint}
+                                    className="w-full py-2 bg-amber-900/70 border border-amber-600/70 rounded-xl items-center active:opacity-90 mt-1"
+                                >
+                                    {loading ? (
+                                        <ActivityIndicator size="small" color="#fbbf24" />
+                                    ) : (
+                                        <Text className="text-amber-300 font-bold text-xs">
+                                            다음 단계 힌트 보기 (패널티 추가)
+                                        </Text>
+                                    )}
+                                </Pressable>
+                            )}
                         </View>
                     ) : (
                         <View className="py-4 items-center">
