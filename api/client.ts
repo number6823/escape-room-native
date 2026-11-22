@@ -1,15 +1,6 @@
 import axios from 'axios';
-import { Platform } from 'react-native';
 import { tokenStorage } from '../utils/tokenStorage';
-
-const getBaseUrl = () => {
-    const envUrl = process.env.EXPO_PUBLIC_API_URL || 'http://localhost:8082';
-
-    if (Platform.OS === 'android') {
-        return envUrl.replace('localhost', '10.0.2.2');
-    }
-    return envUrl;
-};
+import { getBaseUrl } from './baseUrl';
 
 export const apiClient = axios.create({
     baseURL: getBaseUrl(),

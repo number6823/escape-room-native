@@ -1,6 +1,7 @@
 import { tokenStorage } from '@/utils/tokenStorage';
+import { getBaseUrl } from '@/api/baseUrl';
 
-const BASE_URL = 'http://localhost:8082';
+const BASE_URL = getBaseUrl();
 
 export interface SolvePuzzleResponse {
     solved: boolean;
