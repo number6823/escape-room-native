@@ -133,11 +133,8 @@ export function InventoryPanel({
                 </View>
             ) : tab === 'ITEMS' ? (
                 <ScrollView showsVerticalScrollIndicator={false}>
-                    <ScrollView
-                        horizontal
-                        showsHorizontalScrollIndicator={false}
-                        contentContainerStyle={{ gap: 8, paddingBottom: 10 }}
-                    >
+                    {/* 가로 스크롤 대신 줄바꿈 격자: 소지품이 한눈에 다 보이고, 많아지면 아래로 늘어난다 */}
+                    <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingBottom: 12 }}>
                         {inventory.map((item) => {
                             const isSelected = selectedId === item.id;
                             const used = usedItemIds.includes(item.id);
@@ -150,8 +147,8 @@ export function InventoryPanel({
                                         setSelectedId(item.id);
                                     }}
                                     style={{
-                                        width: 84,
-                                        height: 84,
+                                        width: '23%',
+                                        aspectRatio: 1,
                                         borderRadius: 14,
                                         alignItems: 'center',
                                         justifyContent: 'center',
@@ -197,7 +194,7 @@ export function InventoryPanel({
                                 </Pressable>
                             );
                         })}
-                    </ScrollView>
+                    </View>
 
                     {selectedItem && (
                         <View className="bg-slate-900 border border-slate-700 rounded-xl p-4">
