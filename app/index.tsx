@@ -113,7 +113,7 @@ export default function ManorGateAuthScreen() {
                                 mode === 'LOGIN' ? 'text-game-gold' : 'text-slate-500'
                             )}
                         >
-                            🔐 실험체 접속 (LOGIN)
+                            실험체 접속 (LOGIN)
                         </Text>
                     </Pressable>
 
@@ -132,7 +132,7 @@ export default function ManorGateAuthScreen() {
                                 mode === 'SIGNUP' ? 'text-game-gold' : 'text-slate-500'
                             )}
                         >
-                            📝 피험자 등록 (SIGNUP)
+                            피험자 등록 (SIGNUP)
                         </Text>
                     </Pressable>
                 </View>
@@ -160,7 +160,7 @@ export default function ManorGateAuthScreen() {
                 {mode === 'SIGNUP' && (
                     <View className="bg-game-surface rounded-lg border border-game-border p-3 mb-4 items-center">
                         <Text className="text-game-gold text-xs font-bold mb-2.5">
-                            🔒 아버지의 일지 암호: [ {dialValues[0]} - {dialValues[1]} - {dialValues[2]} ]
+                            아버지의 일지 암호: [ {dialValues[0]} - {dialValues[1]} - {dialValues[2]} ]
                         </Text>
                         <Text className="text-slate-400 text-[11px] italic text-center mb-2.5 leading-4">
                             일지 첫 줄 — &quot;일곱 번 닫고, 세 번 잠그고, 아홉 번 확인했다.&quot;
@@ -188,8 +188,8 @@ export default function ManorGateAuthScreen() {
                             )}
                         >
                             {isPuzzleSolved
-                                ? '🟢 동기화 성공: 등록 레버 해제됨'
-                                : '🔴 상태: 보안 다이얼 잠김'}
+                                ? '동기화 성공: 등록 레버 해제됨'
+                                : '상태: 보안 다이얼 잠김'}
                         </Text>
                     </View>
                 )}
@@ -260,7 +260,7 @@ export default function ManorGateAuthScreen() {
                                 ? '저택 진입하기 [ENTER MANOR]'
                                 : isPuzzleSolved
                                     ? '피험자 등록하기 [UNLOCKED]'
-                                    : '🔒 다이얼을 먼저 푸십시오'}
+                                    : '다이얼을 먼저 푸십시오'}
                         </Text>
                     )}
                 </Pressable>

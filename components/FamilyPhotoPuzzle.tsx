@@ -1,4 +1,5 @@
 import React, { useRef, useState } from 'react';
+import { Glyph } from '@/components/Glyph';
 import { View, Text, Pressable, Animated, Platform } from 'react-native';
 import { gameEffects } from '@/utils/gameEffects';
 import { cn } from '@/utils/cn';
@@ -8,15 +9,15 @@ export interface PhotoItem {
     id: string;
     title: string;
     caption: string;
-    icon: string;
+    icon: React.ComponentProps<typeof Glyph>["name"];
 }
 
 // 일지의 순서: 결혼(1) → 탄생(2) → 청년(3) → 마지막 사진(4). 초기엔 뒤섞여 있다.
 const INITIAL_PHOTOS: PhotoItem[] = [
-    { id: '3', title: '청년 시절', caption: '교복을 입고 훌쩍 자란 날', icon: '🎓' },
-    { id: '1', title: '부모님의 결혼', caption: '두 사람이 하나가 되던 날', icon: '💍' },
-    { id: '4', title: '마지막 가족사진', caption: '우리가 함께 찍은 마지막', icon: '🏡' },
-    { id: '2', title: '나의 탄생', caption: '세상에 태어나 처음 웃던 날', icon: '👶' },
+    { id: '3', title: '청년 시절', caption: '교복을 입고 훌쩍 자란 날', icon: 'school-outline' },
+    { id: '1', title: '부모님의 결혼', caption: '두 사람이 하나가 되던 날', icon: 'heart-outline' },
+    { id: '4', title: '마지막 가족사진', caption: '우리가 함께 찍은 마지막', icon: 'home-outline' },
+    { id: '2', title: '나의 탄생', caption: '세상에 태어나 처음 웃던 날', icon: 'happy-outline' },
 ];
 
 const CORRECT_ANSWER = '1234';
@@ -75,7 +76,7 @@ export function FamilyPhotoPuzzle({ onSubmitAnswer, onSuccess }: FamilyPhotoPuzz
             if (isCorrect) {
                 gameEffects.unlockSuccess();
                 setIsCleared(true);
-                setMessage('🔓 철컥! 액자 뒤 숨겨진 칸에서 [마스터 열쇠]가 떨어졌습니다!');
+                setMessage('철컥! 액자 뒤 숨겨진 칸에서 [마스터 열쇠]가 떨어졌습니다!');
                 setTimeout(() => {
                     onSuccess();
                 }, 1300);
@@ -90,7 +91,7 @@ export function FamilyPhotoPuzzle({ onSubmitAnswer, onSuccess }: FamilyPhotoPuzz
     return (
         <View className="w-full max-w-[380px] bg-slate-900 border-2 border-amber-800/80 rounded-md p-5 shadow-2xl items-center">
             <View className="flex-row items-center gap-1.5 mb-1">
-                <Text className="text-base">{isCleared ? '🔓' : '🖼️'}</Text>
+                <Glyph name={isCleared ? 'lock-open-outline' : 'images-outline'} size={18} />
                 <Text className="text-amber-400 font-black text-sm tracking-widest">
                     가족사진의 시간 [순서 정렬]
                 </Text>
@@ -136,7 +137,7 @@ export function FamilyPhotoPuzzle({ onSubmitAnswer, onSuccess }: FamilyPhotoPuzz
                                         justifyContent: 'center',
                                     }}
                                 >
-                                    <Text style={{ fontSize: 30, opacity: 0.9 }}>{photo.icon}</Text>
+                                    <Glyph name={photo.icon} size={32} color="#d6b97b" />
                                     <View style={{ position: 'absolute', top: 3, left: 4 }}>
                                         <Text style={{ fontSize: 10, color: '#d6b97b', fontWeight: '800' }}>
                                             {index + 1}

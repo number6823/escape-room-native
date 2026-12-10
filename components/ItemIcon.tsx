@@ -14,7 +14,7 @@ interface ItemIconProps {
 export function ItemIcon({ id, fallback, size = 28 }: ItemIconProps) {
     const source = ITEM_IMAGES[id];
     if (source) {
-        return <Image source={source} style={{ width: size, height: size }} resizeMode="contain" />;
+        return <Image source={source} style={{ width: size, height: size, borderRadius: Math.round(size * 0.12) }} resizeMode="contain" />;
     }
     return <Text style={{ fontSize: size }}>{fallback}</Text>;
 }

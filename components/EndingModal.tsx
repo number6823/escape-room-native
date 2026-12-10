@@ -97,7 +97,7 @@ export function EndingModal({ visible, gameRecord, onClose }: EndingModalProps) 
                             </View>
                             <View className="border border-emerald-500/80 bg-emerald-950/60 px-2 py-0.5 rounded">
                                 <Text className="text-emerald-400 font-mono text-[10px] font-bold">
-                                    CLEARED 🏆
+                                    CLEARED 
                                 </Text>
                             </View>
                         </View>

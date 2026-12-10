@@ -7,7 +7,7 @@ export function ResearchInspect() {
             {/* 헤더 */}
             <View className="flex-row items-center justify-between border-b border-slate-700 pb-2 mb-3">
                 <Text className="text-indigo-400 font-black text-sm">
-                    📓 아버지의 마지막 연구 기록
+                    아버지의 마지막 연구 기록
                 </Text>
                 <Text className="text-slate-400 text-[10px] font-mono">CONFIDENTIAL</Text>
             </View>
@@ -25,7 +25,7 @@ export function ResearchInspect() {
 
             {/* 하단 유저 가이드 */}
             <Text className="text-indigo-400/90 text-[11px] text-center mt-1">
-                💡 인벤토리(🎒)에서 소지품들을 터치해 숨겨진 단서 숫자를 확인하세요.
+                인벤토리()에서 소지품들을 터치해 숨겨진 단서 숫자를 확인하세요.
             </Text>
         </View>
     );

@@ -183,15 +183,15 @@ export default function DynamicRoomScreen() {
     // 다음 방 이동 및 5번 방 클리어 시 실제 기록/패널티 정산
     const handleNextRoomMove = async () => {
         if (currentRoomId === 1) {
-            setUnlockNotice('🧸 [어린 시절의 장난감]을 품에 안고 서재로 이동합니다...');
+            setUnlockNotice('[어린 시절의 장난감]을 품에 안고 서재로 이동합니다...');
         } else if (currentRoomId === 2) {
-            setUnlockNotice('📔 [오래된 사진첩]을 챙겨 2층 복도로 나아갑니다...');
+            setUnlockNotice('[오래된 사진첩]을 챙겨 2층 복도로 나아갑니다...');
         } else if (currentRoomId === 3) {
-            setUnlockNotice('🧩 [기억의 조각]을 쥔 채 복도 끝 잠긴 방으로 향합니다...');
+            setUnlockNotice('[기억의 조각]을 쥔 채 복도 끝 잠긴 방으로 향합니다...');
         } else if (currentRoomId === 4) {
-            setUnlockNotice('📄 [찢어진 편지 조각]을 확인하고 지하 연구실로 내려갑니다...');
+            setUnlockNotice('[찢어진 편지 조각]을 확인하고 지하 연구실로 내려갑니다...');
         } else if (currentRoomId === 5) {
-            setUnlockNotice('🔓 기록을 내려놓고 열린 문 너머로 걸어 나갑니다...');
+            setUnlockNotice('기록을 내려놓고 열린 문 너머로 걸어 나갑니다...');
         }
 
         if (roomConfig.nextRoomId && roomConfig.nextRoomId > 0) {
@@ -293,8 +293,8 @@ export default function DynamicRoomScreen() {
                             >
                                 <Text className="text-white text-xs font-black tracking-wider text-center">
                                     {isLocked
-                                        ? `🔒 ${keyRule.lockedHint} [소지품 열기]`
-                                        : (unlockNotice ?? (currentRoomId === 5 ? '🚪 진실을 마주하며 저택을 떠나기 [터치] ➔' : '🚪 다음 방으로 이동하기 [터치] ➔'))}
+                                        ? `${keyRule.lockedHint} [소지품 열기]`
+                                        : (unlockNotice ?? (currentRoomId === 5 ? '진실을 마주하며 저택을 떠나기 [터치] ➔' : '다음 방으로 이동하기 [터치] ➔'))}
                                 </Text>
                             </Pressable>
                         )}

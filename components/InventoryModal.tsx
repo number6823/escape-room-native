@@ -1,4 +1,5 @@
 import { Frame } from '@/components/Frame';
+import { Glyph } from '@/components/Glyph';
 import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, Pressable, Modal, ScrollView } from 'react-native';
 import { InventoryItem } from '@/types/gameType';
@@ -72,7 +73,7 @@ export function InventoryPanel({
             {/* 헤더 */}
             <View className="flex-row items-center justify-between mb-3">
                 <View className="flex-row items-center gap-2">
-                    <Text style={{ fontSize: 20 }}>🎒</Text>
+                    <Glyph name="bag-handle-outline" size={22} />
                     <View>
                         <Text style={{ color: '#fbbf24', fontWeight: '900', fontSize: 15 }}>기억의 소지품</Text>
                         <Text style={{ color: '#94a3b8', fontSize: 11 }}>{inventory.length}개 보유</Text>
@@ -116,7 +117,7 @@ export function InventoryPanel({
 
             {inventory.length === 0 ? (
                 <View className="py-10 items-center justify-center bg-slate-900/50 rounded-md border border-slate-800/80">
-                    <Text style={{ fontSize: 30, opacity: 0.4, marginBottom: 6 }}>🕸️</Text>
+                    <View style={{ opacity: 0.5, marginBottom: 6 }}><Glyph name="file-tray-outline" size={30} color="#9c8c70" /></View>
                     <Text style={{ color: '#94a3b8', fontSize: 13 }}>아직 획득한 물품이 없습니다.</Text>
                     <Text style={{ color: '#64748b', fontSize: 12, marginTop: 4 }}>
                         퍼즐을 해결하면 단서 물품을 얻습니다.
@@ -140,16 +141,16 @@ export function InventoryPanel({
                                     style={{
                                         width: '23%',
                                         aspectRatio: 1,
-                                        borderRadius: 14,
+                                        borderRadius: 6,
                                         alignItems: 'center',
                                         justifyContent: 'center',
                                         borderWidth: usable ? 2 : 1,
-                                        borderColor: usable ? '#34d399' : isSelected ? '#fbbf24' : '#1e293b',
-                                        backgroundColor: isSelected ? 'rgba(69,26,3,0.55)' : '#0f172a',
+                                        borderColor: usable ? '#4f9d78' : isSelected ? '#e0b04a' : '#3b3328',
+                                        backgroundColor: isSelected ? 'rgba(90,60,20,0.45)' : '#17120d',
                                         opacity: used ? 0.45 : 1,
                                     }}
                                 >
-                                    <ItemIcon id={item.id} fallback={item.icon} size={32} />
+                                    <ItemIcon id={item.id} fallback={item.icon} size={46} />
                                     <Text
                                         numberOfLines={1}
                                         style={{
@@ -157,7 +158,7 @@ export function InventoryPanel({
                                             fontWeight: '700',
                                             marginTop: 4,
                                             paddingHorizontal: 4,
-                                            color: isSelected ? '#fcd34d' : '#94a3b8',
+                                            color: isSelected ? '#f0cf85' : '#a8946e',
                                         }}
                                     >
                                         {item.name}
@@ -190,7 +191,7 @@ export function InventoryPanel({
                     {selectedItem && (
                         <View className="bg-slate-900 border border-slate-700 rounded-md p-4">
                             <View className="flex-row items-center gap-3 pb-3 mb-3 border-b border-slate-800">
-                                <ItemIcon id={selectedItem.id} fallback={selectedItem.icon} size={40} />
+                                <ItemIcon id={selectedItem.id} fallback={selectedItem.icon} size={60} />
                                 <View className="flex-1">
                                     <Text style={{ color: '#f1f5f9', fontWeight: '900', fontSize: 15 }}>
                                         {selectedItem.name}
@@ -225,7 +226,7 @@ export function InventoryPanel({
                                     className="mt-3 bg-emerald-700 border border-emerald-400 rounded-md py-3 items-center active:opacity-90"
                                 >
                                     <Text style={{ color: 'white', fontWeight: '900', fontSize: 14 }}>
-                                        🔓 {useLabel}
+                                        {useLabel}
                                     </Text>
                                 </Pressable>
                             )}
@@ -273,7 +274,7 @@ export function InventoryPanel({
                     {notes.map(({ item, clue: c }) => (
                         <View key={item.id} className="bg-slate-900 border border-slate-800 rounded-md p-3 mb-2">
                             <Text style={{ color: '#f1f5f9', fontWeight: '800', fontSize: 13, marginBottom: 4 }}>
-                                {item.icon} {item.name}
+                                {item.name}
                             </Text>
                             <Text style={{ color: '#fcd34d', fontSize: 12, lineHeight: 18 }}>{c.clueTag}</Text>
                         </View>

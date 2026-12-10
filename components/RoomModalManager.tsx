@@ -196,7 +196,7 @@ export function RoomModalManager({
                             className="bg-amber-950/80 px-5 py-2.5 rounded-lg border border-amber-600 active:opacity-80"
                             onPress={() => setIsDrawerOpen(true)}
                         >
-                            <Text className="text-amber-300 font-bold text-xs">🎒 소지품 확인 ({inventory.length})</Text>
+                            <Text className="text-amber-300 font-bold text-xs">소지품 확인 ({inventory.length})</Text>
                         </Pressable>
                         <Pressable
                             className="bg-slate-800 px-5 py-2.5 rounded-lg border border-game-border active:opacity-80"

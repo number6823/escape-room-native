@@ -6,7 +6,7 @@ export function BookInspect() {
         <View className="w-full max-w-[360px] bg-slate-900 border-2 border-amber-500/80 rounded-md p-5 shadow-2xl">
             <View className="flex-row items-center justify-between border-b border-slate-700 pb-2 mb-3">
                 <Text className="text-amber-400 font-black text-sm">
-                    ✉️ 단서 : 어머니의 편지
+                    단서 : 어머니의 편지
                 </Text>
                 <Text className="text-slate-400 text-[10px] font-mono">CLUE #02</Text>
             </View>
@@ -23,7 +23,7 @@ export function BookInspect() {
             </View>
 
             <Text className="text-amber-400/90 text-[11px] text-center mt-1">
-                💡 벽의 가족사진을 위 순서대로 왼쪽 위부터 배열하세요.
+                벽의 가족사진을 위 순서대로 왼쪽 위부터 배열하세요.
             </Text>
         </View>
     );

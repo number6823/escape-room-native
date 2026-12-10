@@ -1,4 +1,5 @@
 import React from 'react';
+import { Glyph } from '@/components/Glyph';
 import { View, Text, Pressable } from 'react-native';
 
 interface RoomHeaderHUDProps {
@@ -39,7 +40,7 @@ export function RoomHeaderHUD({
                         accessibilityLabel="나가기"
                         className="flex-row items-center bg-rose-950/80 border border-rose-600/80 px-2.5 py-1.5 rounded-md active:opacity-75"
                     >
-                        <Text className="text-rose-300 text-xs font-bold">🚪</Text>
+                        <Glyph name="exit-outline" size={16} color="#e08a8a" />
                     </Pressable>
                 )}
 
@@ -48,7 +49,8 @@ export function RoomHeaderHUD({
                     onPress={onOpenHint}
                     className="flex-row items-center bg-amber-950/80 border border-amber-600/80 px-2.5 py-1.5 rounded-md active:opacity-75"
                 >
-                    <Text className="text-amber-300 text-xs font-bold">💡 힌트</Text>
+                    <Glyph name="bulb-outline" size={14} />
+                    <Text className="text-amber-300 text-xs font-bold ml-1">힌트</Text>
                 </Pressable>
 
                 {/*  소지품 인벤토리 버튼 */}
@@ -56,8 +58,8 @@ export function RoomHeaderHUD({
                     onPress={onOpenInventory}
                     className="flex-row items-center bg-slate-900/90 border border-slate-700/80 px-2.5 py-1.5 rounded-md active:opacity-75"
                 >
-                    <Text className="text-xs mr-1">🎒</Text>
-                    <Text className="text-slate-200 text-xs font-bold">소지품</Text>
+                    <Glyph name="bag-handle-outline" size={14} color="#dcd0b9" />
+                    <Text className="text-slate-200 text-xs font-bold ml-1">소지품</Text>
                     <View className="ml-1 bg-amber-500/20 border border-amber-500/40 rounded px-1">
                         <Text className="text-amber-400 text-[10px] font-black">
                             {itemCount}

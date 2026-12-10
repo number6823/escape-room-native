@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Glyph } from '@/components/Glyph';
 import { View, Text, Pressable } from 'react-native';
 import { gameEffects } from '@/utils/gameEffects';
 import { cn } from '@/utils/cn';
@@ -63,7 +64,7 @@ export function TornLetterPuzzle({ onSubmitAnswer, onSuccess }: TornLetterPuzzle
             if (isCorrect) {
                 gameEffects.unlockSuccess();
                 setIsCleared(true);
-                setMessage('🔓 편지 복원 성공! [찢어진 편지 조각]을 획득했습니다.');
+                setMessage('편지 복원 성공! [찢어진 편지 조각]을 획득했습니다.');
                 setTimeout(() => {
                     onSuccess();
                 }, 1300);
@@ -78,7 +79,7 @@ export function TornLetterPuzzle({ onSubmitAnswer, onSuccess }: TornLetterPuzzle
     return (
         <View className="w-full max-w-[390px] bg-slate-900 border-2 border-amber-900/80 rounded-md p-5 shadow-2xl items-center">
             <View className="flex-row items-center gap-1.5 mb-1">
-                <Text className="text-base">{isCleared ? '🔓' : '✉️'}</Text>
+                <Glyph name={isCleared ? 'lock-open-outline' : 'mail-outline'} size={18} />
                 <Text className="text-amber-400 font-black text-sm tracking-wider">
                     찢어진 편지 복원 [어머니의 경고]
                 </Text>

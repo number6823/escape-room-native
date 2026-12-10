@@ -6,7 +6,7 @@ export function FatherResearchInspect() {
         <View className="w-full max-w-[360px] bg-slate-900 border-2 border-rose-900/80 rounded-md p-5 shadow-2xl">
             <View className="flex-row items-center justify-between border-b border-slate-700 pb-2 mb-3">
                 <Text className="text-rose-400 font-black text-sm">
-                    📑 아버지의 실험 기록 [발췌본]
+                    아버지의 실험 기록 [발췌본]
                 </Text>
                 <Text className="text-slate-400 text-[10px] font-mono">SUBJECT-01</Text>
             </View>
@@ -21,7 +21,7 @@ export function FatherResearchInspect() {
             </View>
 
             <Text className="text-rose-400/90 text-[11px] text-center mt-1">
-                💡 바닥에 떨어진 찢어진 편지를 문맥에 맞게 순서대로 복원하세요.
+                바닥에 떨어진 찢어진 편지를 문맥에 맞게 순서대로 복원하세요.
             </Text>
         </View>
     );

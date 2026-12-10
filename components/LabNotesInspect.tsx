@@ -5,7 +5,7 @@ export function LabNotesInspect() {
     return (
         <View className="w-full max-w-[360px] bg-slate-900 border-2 border-cyan-500/80 rounded-md p-5 shadow-2xl">
             <View className="flex-row items-center justify-between border-b border-slate-700 pb-2 mb-3">
-                <Text className="text-cyan-400 font-black text-sm">📋 단서 : 변색된 연구 일지</Text>
+                <Text className="text-cyan-400 font-black text-sm">단서 : 변색된 연구 일지</Text>
                 <Text className="text-slate-400 text-[10px] font-mono">LAB LOG</Text>
             </View>
 
@@ -23,7 +23,7 @@ export function LabNotesInspect() {
             </View>
 
             <Text className="text-cyan-400/90 text-xs text-center mt-1 leading-5">
-                💡 일지의 배합 순서대로 시약 합성 장치에 방울 수를 맞추세요.
+                일지의 배합 순서대로 시약 합성 장치에 방울 수를 맞추세요.
             </Text>
         </View>
     );

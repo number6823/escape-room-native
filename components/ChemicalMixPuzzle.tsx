@@ -1,4 +1,5 @@
 import React, { useMemo, useState } from 'react';
+import { Glyph } from '@/components/Glyph';
 import { View, Text, Pressable } from 'react-native';
 import { gameEffects } from '@/utils/gameEffects';
 import { cn } from '@/utils/cn';
@@ -65,7 +66,7 @@ export function ChemicalMixPuzzle({ onSubmitAnswer, onSuccess }: ChemicalMixPuzz
             if (ok) {
                 gameEffects.unlockSuccess();
                 setIsCleared(true);
-                setMessage('🔓 합성 성공! 용액이 부글거리며 [강산성 용액]으로 변했습니다.');
+                setMessage('합성 성공! 용액이 부글거리며 [강산성 용액]으로 변했습니다.');
                 setTimeout(onSuccess, 1300);
             } else {
                 gameEffects.accessDenied();
@@ -82,7 +83,7 @@ export function ChemicalMixPuzzle({ onSubmitAnswer, onSuccess }: ChemicalMixPuzz
     return (
         <View className="w-full max-w-[380px] bg-slate-900 border-2 border-cyan-600/80 rounded-md p-5 shadow-2xl items-center">
             <View className="flex-row items-center gap-1.5 mb-1">
-                <Text className="text-base">{isCleared ? '🔓' : '⚗️'}</Text>
+                <Glyph name={isCleared ? 'lock-open-outline' : 'flask-outline'} size={18} color="#38bdf8" />
                 <Text className="text-cyan-400 font-black text-sm tracking-wider">시약 합성 장치</Text>
             </View>
 
@@ -183,7 +184,7 @@ export function ChemicalMixPuzzle({ onSubmitAnswer, onSuccess }: ChemicalMixPuzz
                 )}
             >
                 <Text style={{ color: 'white', fontWeight: '900', fontSize: 14 }}>
-                    {isCleared ? '합성 완료' : '⚡ 합성 장치 가동'}
+                    {isCleared ? '합성 완료' : '합성 장치 가동'}
                 </Text>
             </Pressable>
         </View>

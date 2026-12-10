@@ -27,7 +27,7 @@ export function HintModal({
                     {/* 모달 헤더 */}
                     <View className="flex-row items-center justify-between border-b border-slate-700/80 pb-2.5 mb-3">
                         <Text className="text-amber-400 font-black text-sm">
-                            💡 단서 힌트 시스템
+                            단서 힌트 시스템
                         </Text>
                         {hintData && (
                             <View className="bg-amber-950 px-2 py-0.5 rounded border border-amber-600/60">
@@ -47,7 +47,7 @@ export function HintModal({
                                 </Text>
                             </View>
                             <Text className="text-rose-400 text-[11px] text-right font-medium">
-                                ⚠️ 패널티 누적: +{hintData.penaltySeconds}초
+                                패널티 누적: +{hintData.penaltySeconds}초
                             </Text>
                             {hintData.hintLevel < 3 && (
                                 <Pressable

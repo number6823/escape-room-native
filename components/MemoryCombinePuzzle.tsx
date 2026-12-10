@@ -1,4 +1,5 @@
 import React, { useState } from 'react';
+import { Glyph } from '@/components/Glyph';
 import { View, Text, Pressable } from 'react-native';
 import { gameEffects } from '@/utils/gameEffects';
 import { cn } from '@/utils/cn';
@@ -13,7 +14,7 @@ interface MemoryCombinePuzzleProps {
 
 export function MemoryCombinePuzzle({ inventory, onSubmitAnswer, onSuccess }: MemoryCombinePuzzleProps) {
     const [inputCode, setInputCode] = useState('');
-    const [message, setMessage] = useState('아래 [🎒 소지품 확인]의 단서 노트에서 숫자를 모아 3자리 코드를 입력하세요.');
+    const [message, setMessage] = useState('아래 [소지품 확인]의 단서 노트에서 숫자를 모아 3자리 코드를 입력하세요.');
     const [isCleared, setIsCleared] = useState(false);
     const [isSubmitting, setIsSubmitting] = useState(false);
 
@@ -53,7 +54,7 @@ export function MemoryCombinePuzzle({ inventory, onSubmitAnswer, onSuccess }: Me
             if (isCorrect) {
                 gameEffects.unlockSuccess();
                 setIsCleared(true);
-                setMessage('⚡ 기억 결합 완료! 최종 봉인이 해제되었습니다.');
+                setMessage('기억 결합 완료! 최종 봉인이 해제되었습니다.');
                 setTimeout(() => {
                     onSuccess();
                 }, 1300);
@@ -71,7 +72,7 @@ export function MemoryCombinePuzzle({ inventory, onSubmitAnswer, onSuccess }: Me
         <View className="w-full max-w-[370px] bg-slate-900 border-2 border-indigo-500 rounded-md p-5 shadow-2xl items-center">
             {/* 타이틀 헤더 */}
             <View className="flex-row items-center gap-1.5 mb-1">
-                <Text className="text-base">{isCleared ? '🔓' : '⚡'}</Text>
+                <Glyph name={isCleared ? 'lock-open-outline' : 'flash-outline'} size={18} color="#a5b4fc" />
                 <Text className="text-indigo-400 font-black text-sm tracking-wider">
                     중앙 제어 장치 : 기억의 결합
                 </Text>
