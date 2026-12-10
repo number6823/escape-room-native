@@ -19,14 +19,14 @@ export function RoomHeaderHUD({
                                   onExitGame,
                               }: RoomHeaderHUDProps) {
     return (
-        <View className="w-full flex-row items-center justify-between px-2">
+        <View className="w-full flex-row items-center justify-between">
             {/* 좌측: 스테이지 & 방 제목 배지 */}
-            <View className="bg-slate-900/90 border border-slate-700/80 px-3 py-1.5 rounded-xl shadow-lg">
+            <View className="shrink mr-2 bg-slate-900/90 border border-slate-700/80 px-3 py-1.5 rounded-xl shadow-lg">
                 <Text className="text-amber-500 text-[10px] font-black tracking-widest">
                     {stage}
                 </Text>
-                <Text className="text-slate-100 text-xs font-black tracking-wider mt-0.5">
-                    {title}
+                <Text numberOfLines={1} className="text-slate-100 text-xs font-black mt-0.5">
+                    {title.replace(/^ROOM \d+ : /, '')}
                 </Text>
             </View>
 
@@ -36,9 +36,10 @@ export function RoomHeaderHUD({
                 {onExitGame && (
                     <Pressable
                         onPress={onExitGame}
+                        accessibilityLabel="나가기"
                         className="flex-row items-center bg-rose-950/80 border border-rose-600/80 px-2.5 py-1.5 rounded-xl active:opacity-75"
                     >
-                        <Text className="text-rose-300 text-xs font-bold">🚪 나가기</Text>
+                        <Text className="text-rose-300 text-xs font-bold">🚪</Text>
                     </Pressable>
                 )}
 

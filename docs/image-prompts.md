@@ -108,6 +108,9 @@ export const ROOM_BACKGROUNDS = {
 };
 ```
 
+- 제미나이로 만든 그림은 오른쪽 아래에 ✦ 표시가 붙습니다. 그림 아래쪽 10%를 잘라내고(번들 용량을 줄이려 폭 1080 JPG로 저장) 쓰세요. 원본은 `art-source/`에 보관합니다(git 제외).
+- 그림마다 밝기가 다르면 `constants/roomAssets.ts`의 `ROOM_IMAGE_GRADE`로 방별 보정(어둡게/색 덮기)을 하고, 그림 속 물건 위치는 `ROOM_IMAGE_MAPS`에 원본 픽셀 좌표로 등록합니다.
+
 3. 등록한 방은 코드로 그린 배경 대신 이미지가 나오고, 조명/먼지 효과와 비네트는 그 위에 겹쳐집니다.
 4. 아이템 아이콘과 타이틀 이미지: `assets/items/`에 아이콘을, `assets/title.png`에 타이틀을 저장하고 `constants/itemAssets.ts`에 등록합니다. 등록하지 않은 아이템은 이모지로 계속 표시됩니다.
 

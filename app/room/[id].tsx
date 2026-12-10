@@ -2,10 +2,11 @@ import React, { useState, useEffect } from 'react';
 import { View, Text, Pressable, Alert, Platform } from 'react-native';
 import { useLocalSearchParams, useRouter } from 'expo-router';
 import { RoomBackdrop } from '@/components/RoomBackdrop';
-import { ROOM_BACKGROUNDS } from '@/constants/roomAssets';
+import { ROOM_BACKGROUNDS, ROOM_IMAGE_MAPS } from '@/constants/roomAssets';
 import { KEY_ITEMS } from '@/constants/itemData';
 import { InventoryModal } from '@/components/InventoryModal';
 import { RoomHotspot } from '@/components/RoomHotspot';
+import { ImageHotspots } from '@/components/ImageHotspots';
 import { StoryDialog } from '@/components/StoryDialog';
 import { RoomHeaderHUD } from '@/components/RoomHeaderHUD';
 import { HintModal } from '@/components/HintModal';
@@ -114,6 +115,8 @@ export default function DynamicRoomScreen() {
 
     // 풀이 후에도 열쇠/용액을 "사용"해야 다음 방으로 갈 수 있는 방
     const keyRule = KEY_ITEMS[currentRoomId];
+    // 배경 그림이 있는 방은 아이콘 대신 그림 속 물건을 누른다
+    const imageMap = ROOM_IMAGE_MAPS[currentRoomId];
     const isKeyUsed = keyRule ? usedItems.includes(keyRule.item.id) : true;
     const isLocked = isSolved && !!keyRule && !isKeyUsed;
 
@@ -249,6 +252,14 @@ export default function DynamicRoomScreen() {
                     backgroundImage={ROOM_BACKGROUNDS[currentRoomId]}
                 />
 
+                {imageMap && (
+                    <ImageHotspots
+                        imageMap={imageMap}
+                        hotspots={roomConfig.hotspots}
+                        onPress={handleHotspotPress}
+                    />
+                )}
+
                 {/* 레이어 2: 인터랙션 메인 화면 */}
                 <View className="flex-1 flex-col p-4 z-20" pointerEvents="box-none">
 
@@ -266,7 +277,7 @@ export default function DynamicRoomScreen() {
 
                     {/* 중앙 핫스팟 탐색 */}
                     <View className="flex-1 relative my-2" pointerEvents="box-none">
-                        {roomConfig.hotspots.map((spot) => {
+                        {!imageMap && roomConfig.hotspots.map((spot) => {
                             const isTargetSolved = isSolved && spot.targetModal === 'PUZZLE';
                             return (
                                 <RoomHotspot

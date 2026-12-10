@@ -1,6 +1,7 @@
 import React, { useEffect, useMemo, useRef } from 'react';
 import { Animated, Easing, ImageSourcePropType, Platform, StyleSheet, View, Image } from 'react-native';
 import { LinearGradient } from 'expo-linear-gradient';
+import { ROOM_IMAGE_GRADE } from '@/constants/roomAssets';
 
 /**
  * 방별 배경 연출.
@@ -109,11 +110,17 @@ interface RoomBackdropProps {
 
 export function RoomBackdrop({ roomId, flicker, backgroundImage }: RoomBackdropProps) {
     const theme = THEMES[roomId] ?? THEMES[1];
+    const grade = ROOM_IMAGE_GRADE[roomId];
 
     return (
         <View style={StyleSheet.absoluteFill} pointerEvents="none">
             {backgroundImage ? (
-                <Image source={backgroundImage} style={StyleSheet.absoluteFill} resizeMode="cover" />
+                // width/height를 지정하지 않으면 원본 픽셀 크기로 그려져 확대돼 보인다
+                <Image
+                    source={backgroundImage}
+                    style={[StyleSheet.absoluteFill, { width: '100%', height: '100%' }]}
+                    resizeMode="cover"
+                />
             ) : (
                 <>
                     {/* 벽면 */}
@@ -138,19 +145,31 @@ export function RoomBackdrop({ roomId, flicker, backgroundImage }: RoomBackdropP
                 </>
             )}
 
-            {/* 조명 빛무리 */}
-            <Animated.View
-                style={{
-                    position: 'absolute',
-                    top: theme.glowPos.top as never,
-                    left: theme.glowPos.left as never,
-                    width: 300,
-                    height: 300,
-                    borderRadius: 150,
-                    backgroundColor: theme.glow,
-                    opacity: flicker,
-                }}
-            />
+            {/* 그림마다 다른 밝기·색감을 방 분위기에 맞추는 보정층 */}
+            {backgroundImage && grade && (
+                <>
+                    <View
+                        style={[StyleSheet.absoluteFill, { backgroundColor: grade.tint, opacity: grade.tintOpacity }]}
+                    />
+                    <View style={[StyleSheet.absoluteFill, { backgroundColor: '#000', opacity: grade.darken }]} />
+                </>
+            )}
+
+            {/* 조명 빛무리 (이미지에는 조명이 이미 그려져 있으므로 코드 배경에만) */}
+            {!backgroundImage && (
+                <Animated.View
+                    style={{
+                        position: 'absolute',
+                        top: theme.glowPos.top as never,
+                        left: theme.glowPos.left as never,
+                        width: 300,
+                        height: 300,
+                        borderRadius: 150,
+                        backgroundColor: theme.glow,
+                        opacity: flicker,
+                    }}
+                />
+            )}
 
             {/* 떠다니는 먼지 */}
             {Array.from({ length: DUST_COUNT }).map((_, i) => (
@@ -159,8 +178,12 @@ export function RoomBackdrop({ roomId, flicker, backgroundImage }: RoomBackdropP
 
             {/* 비네트 */}
             <LinearGradient
-                colors={['rgba(3,5,8,0.92)', 'rgba(3,5,8,0)', 'rgba(3,5,8,0.97)']}
-                locations={[0, 0.45, 1]}
+                colors={
+                    backgroundImage
+                        ? ['rgba(3,5,8,0.7)', 'rgba(3,5,8,0)', 'rgba(3,5,8,0.85)']
+                        : ['rgba(3,5,8,0.92)', 'rgba(3,5,8,0)', 'rgba(3,5,8,0.97)']
+                }
+                locations={backgroundImage ? [0, 0.25, 1] : [0, 0.45, 1]}
                 style={StyleSheet.absoluteFill}
             />
         </View>
