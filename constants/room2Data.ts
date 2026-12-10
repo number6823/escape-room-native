@@ -10,17 +10,11 @@ export const ROOM_2_DATA: RoomConfig = {
     hotspots: [
         {
             id: 'book_inspect',
-            top: '32%',
-            left: '25%',
-            icon: '📖',
             label: '가족의 오래된 일지',
             targetModal: 'INSPECT',
         },
         {
             id: 'photo_puzzle',
-            top: '48%',
-            left: '65%',
-            icon: '🖼️',
             label: '벽면의 가족사진',
             targetModal: 'PUZZLE',
         },

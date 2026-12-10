@@ -20,10 +20,6 @@ export interface InventoryItem {
 
 export interface HotspotData {
     id: string;
-    top: DimensionValue;
-    left?: DimensionValue;
-    right?: DimensionValue;
-    icon: string;
     label: string;
     // ★ 위에서 정의한 ModalType과 1:1로 일치시킴
     targetModal: ModalType;

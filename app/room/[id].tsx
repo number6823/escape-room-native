@@ -5,7 +5,6 @@ import { RoomBackdrop } from '@/components/RoomBackdrop';
 import { ROOM_BACKGROUNDS, ROOM_IMAGE_MAPS } from '@/constants/roomAssets';
 import { KEY_ITEMS } from '@/constants/itemData';
 import { InventoryModal } from '@/components/InventoryModal';
-import { RoomHotspot } from '@/components/RoomHotspot';
 import { ImageHotspots } from '@/components/ImageHotspots';
 import { StoryDialog } from '@/components/StoryDialog';
 import { RoomHeaderHUD } from '@/components/RoomHeaderHUD';
@@ -107,7 +106,6 @@ export default function DynamicRoomScreen() {
         inventory,
         usedItems,
         consumeItem,
-        pulseAnim,
         candleFlicker,
         submitAnswer,
         handleSolveSuccess,
@@ -275,25 +273,8 @@ export default function DynamicRoomScreen() {
                         />
                     </View>
 
-                    {/* 중앙 핫스팟 탐색 */}
-                    <View className="flex-1 relative my-2" pointerEvents="box-none">
-                        {!imageMap && roomConfig.hotspots.map((spot) => {
-                            const isTargetSolved = isSolved && spot.targetModal === 'PUZZLE';
-                            return (
-                                <RoomHotspot
-                                    key={spot.id}
-                                    topPercent={spot.top}
-                                    leftPercent={spot.left}
-                                    rightPercent={spot.right}
-                                    icon={isTargetSolved ? '📂' : spot.icon}
-                                    label={spot.label}
-                                    isUnlocked={isTargetSolved}
-                                    pulseScale={pulseAnim}
-                                    onPress={() => handleHotspotPress(spot.targetModal)}
-                                />
-                            );
-                        })}
-                    </View>
+                    {/* 중앙: 그림 속 물건을 직접 누르는 영역은 배경 레이어(ImageHotspots)에 있다 */}
+                    <View className="flex-1 my-2" pointerEvents="none" />
 
                     {/* 하단 제어 & 대화창 */}
                     <View className="w-full pb-2 gap-2">

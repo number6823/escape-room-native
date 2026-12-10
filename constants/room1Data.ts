@@ -10,17 +10,11 @@ export const ROOM_1_DATA: RoomConfig = {
     hotspots: [
         {
             id: 'clock_inspect',
-            top: '28%',
-            left: '22%',
-            icon: '🕰️',
             label: '멈춰버린 괘종시계',
             targetModal: 'INSPECT',
         },
         {
             id: 'vault_puzzle',
-            top: '55%',
-            left: '68%',
-            icon: '🔒',
             label: '서랍 속 잠긴 금고',
             targetModal: 'PUZZLE',
         },

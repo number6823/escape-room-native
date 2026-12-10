@@ -10,17 +10,11 @@ export const ROOM_4_DATA: RoomConfig = {
     hotspots: [
         {
             id: 'father_research_inspect',
-            top: '30%',
-            left: '22%',
-            icon: '🗂️',
             label: '서랍 속 실험 경위서',
             targetModal: 'INSPECT',
         },
         {
             id: 'torn_letter_puzzle',
-            top: '52%',
-            left: '68%',
-            icon: '✉️',
             label: '찢어진 어머니의 편지',
             targetModal: 'PUZZLE',
         },

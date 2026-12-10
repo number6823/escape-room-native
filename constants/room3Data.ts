@@ -10,17 +10,11 @@ export const ROOM_3_DATA: RoomConfig = {
     hotspots: [
         {
             id: 'lab_notes_inspect',
-            top: '30%',
-            left: '24%',
-            icon: '📋',
             label: '변색된 연구 일지',
             targetModal: 'INSPECT',
         },
         {
             id: 'reagent_puzzle',
-            top: '52%',
-            left: '66%',
-            icon: '⚗️',
             label: '시약 합성 장치',
             targetModal: 'PUZZLE',
         },

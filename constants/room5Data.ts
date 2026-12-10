@@ -10,17 +10,11 @@ export const ROOM_5_DATA: RoomConfig = {
     hotspots: [
         {
             id: 'research_record_inspect',
-            top: '30%',
-            left: '22%',
-            icon: '📓',
             label: '남겨진 연구 기록물',
             targetModal: 'INSPECT',
         },
         {
             id: 'memory_combine_puzzle',
-            top: '52%',
-            left: '68%',
-            icon: '🗝️',
             label: '흩어진 기억의 결합',
             targetModal: 'PUZZLE',
         },
