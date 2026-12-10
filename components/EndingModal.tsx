@@ -69,7 +69,7 @@ export function EndingModal({ visible, gameRecord, onClose }: EndingModalProps) 
     return (
         <Modal visible={visible} transparent animationType="fade">
             <View className="flex-1 bg-black/95 items-center justify-center p-4">
-                <View className="w-full max-w-[420px] bg-slate-950 border-2 border-indigo-600/80 rounded-2xl p-5 shadow-2xl">
+                <View className="w-full max-w-[420px] bg-slate-950 border-2 border-indigo-600/80 rounded-md p-5 shadow-2xl">
 
                     {/* 상단 뱃지 & 헤더 */}
                     <View className="items-center mb-3">
@@ -84,7 +84,7 @@ export function EndingModal({ visible, gameRecord, onClose }: EndingModalProps) 
                     </View>
 
                     {/* 🧾 영수증 스타일 공식 탈출 기록 카드 */}
-                    <View className="bg-slate-900 border border-slate-700/80 rounded-xl p-4 mb-3.5 shadow-inner">
+                    <View className="bg-slate-900 border border-slate-700/80 rounded-md p-4 mb-3.5 shadow-inner">
                         {/* 영수증 상단 헤더 */}
                         <View className="flex-row items-center justify-between border-b border-dashed border-slate-600 pb-2.5 mb-2.5">
                             <View>
@@ -138,7 +138,7 @@ export function EndingModal({ visible, gameRecord, onClose }: EndingModalProps) 
                     {/* 메인 화면 이동 버튼 */}
                     <Pressable
                         onPress={handleExitToTitle}
-                        className="w-full py-3.5 bg-indigo-600 rounded-xl items-center active:bg-indigo-500 shadow-lg"
+                        className="w-full py-3.5 bg-indigo-600 rounded-md items-center active:bg-indigo-500 shadow-lg"
                     >
                         <Text className="text-white text-xs font-black tracking-wider">
                             진실을 마주하고 저택을 떠나기 [메인으로]

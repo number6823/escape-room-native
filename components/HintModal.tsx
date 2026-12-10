@@ -1,6 +1,7 @@
 import React from 'react';
 import { View, Text, Pressable, Modal, ActivityIndicator } from 'react-native';
 import { UseHintResponse } from '@/api/gameApi';
+import { Frame } from '@/components/Frame';
 
 interface HintModalProps {
     visible: boolean;
@@ -20,7 +21,8 @@ export function HintModal({
     return (
         <Modal visible={visible} transparent animationType="fade">
             <View className="flex-1 bg-black/85 items-center justify-center p-4">
-                <View className="w-full max-w-[340px] bg-slate-900 border-2 border-amber-500/80 rounded-2xl p-5 shadow-2xl">
+                <Frame style={{ width: '100%', maxWidth: 340 }}>
+                <View className="p-5">
 
                     {/* 모달 헤더 */}
                     <View className="flex-row items-center justify-between border-b border-slate-700/80 pb-2.5 mb-3">
@@ -39,7 +41,7 @@ export function HintModal({
                     {/* 모달 본문 */}
                     {hintData ? (
                         <View className="gap-2 mb-4">
-                            <View className="bg-slate-950 border border-slate-800 rounded-xl p-3.5">
+                            <View className="bg-slate-950 border border-slate-800 rounded-md p-3.5">
                                 <Text className="text-slate-200 text-xs leading-5">
                                     {hintData.content}
                                 </Text>
@@ -51,7 +53,7 @@ export function HintModal({
                                 <Pressable
                                     disabled={loading}
                                     onPress={onRequestHint}
-                                    className="w-full py-2 bg-amber-900/70 border border-amber-600/70 rounded-xl items-center active:opacity-90 mt-1"
+                                    className="w-full py-2 bg-amber-900/70 border border-amber-600/70 rounded-md items-center active:opacity-90 mt-1"
                                 >
                                     {loading ? (
                                         <ActivityIndicator size="small" color="#fbbf24" />
@@ -73,7 +75,7 @@ export function HintModal({
                             <Pressable
                                 disabled={loading}
                                 onPress={onRequestHint}
-                                className="w-full py-2.5 bg-amber-600 rounded-xl items-center active:opacity-90"
+                                className="w-full py-2.5 bg-amber-600 rounded-md items-center active:opacity-90"
                             >
                                 {loading ? (
                                     <ActivityIndicator size="small" color="#000000" />
@@ -89,11 +91,12 @@ export function HintModal({
                     {/* 닫기 버튼 */}
                     <Pressable
                         onPress={onClose}
-                        className="w-full py-2 bg-slate-800 rounded-xl items-center border border-slate-700 active:opacity-80 mt-2"
+                        className="w-full py-2 bg-slate-800 rounded-md items-center border border-slate-700 active:opacity-80 mt-2"
                     >
                         <Text className="text-white text-xs font-bold">닫기</Text>
                     </Pressable>
                 </View>
+                </Frame>
             </View>
         </Modal>
     );

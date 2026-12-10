@@ -68,7 +68,7 @@ export function MemoryCombinePuzzle({ inventory, onSubmitAnswer, onSuccess }: Me
     };
 
     return (
-        <View className="w-full max-w-[370px] bg-slate-900 border-2 border-indigo-500 rounded-2xl p-5 shadow-2xl items-center">
+        <View className="w-full max-w-[370px] bg-slate-900 border-2 border-indigo-500 rounded-md p-5 shadow-2xl items-center">
             {/* 타이틀 헤더 */}
             <View className="flex-row items-center gap-1.5 mb-1">
                 <Text className="text-base">{isCleared ? '🔓' : '⚡'}</Text>
@@ -88,7 +88,7 @@ export function MemoryCombinePuzzle({ inventory, onSubmitAnswer, onSuccess }: Me
             </Text>
 
             {/* 수집된 기억 아이템 4종 공명 슬롯 (보유 여부에 따라 시각적 활성화) */}
-            <View className="w-full flex-row justify-between mb-4 bg-slate-950 p-2.5 rounded-xl border border-indigo-950">
+            <View className="w-full flex-row justify-between mb-4 bg-slate-950 p-2.5 rounded-md border border-indigo-950">
                 <View className={cn('items-center', hasToy ? 'opacity-100' : 'opacity-30')}>
                     <ItemIcon id="childhood_toy" fallback="🧸" size={26} />
                     <Text className="text-[9px] text-amber-400 mt-0.5">유년의 장난감</Text>
@@ -108,7 +108,7 @@ export function MemoryCombinePuzzle({ inventory, onSubmitAnswer, onSuccess }: Me
             </View>
 
             {/* 입력 디스플레이 (3자리 고정) */}
-            <View className="w-full bg-black/80 border-2 border-indigo-700/80 rounded-xl py-3 px-4 mb-4 items-center">
+            <View className="w-full bg-black/80 border-2 border-indigo-700/80 rounded-md py-3 px-4 mb-4 items-center">
                 <Text className="text-indigo-300 font-mono text-3xl font-black tracking-[14px]">
                     {inputCode.padEnd(3, '—')}
                 </Text>

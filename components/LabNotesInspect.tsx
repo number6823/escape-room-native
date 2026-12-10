@@ -3,13 +3,13 @@ import { View, Text } from 'react-native';
 
 export function LabNotesInspect() {
     return (
-        <View className="w-full max-w-[360px] bg-slate-900 border-2 border-cyan-500/80 rounded-2xl p-5 shadow-2xl">
+        <View className="w-full max-w-[360px] bg-slate-900 border-2 border-cyan-500/80 rounded-md p-5 shadow-2xl">
             <View className="flex-row items-center justify-between border-b border-slate-700 pb-2 mb-3">
                 <Text className="text-cyan-400 font-black text-sm">📋 단서 : 변색된 연구 일지</Text>
                 <Text className="text-slate-400 text-[10px] font-mono">LAB LOG</Text>
             </View>
 
-            <View className="bg-slate-950 border border-slate-800 rounded-xl p-4 mb-2">
+            <View className="bg-slate-950 border border-slate-800 rounded-md p-4 mb-2">
                 <Text style={{ color: '#cbd5e1', fontSize: 13, lineHeight: 22 }}>
                     일부 페이지는 오래되어 글자가 번졌지만, 용액을 만드는 방법만은 또렷하다.{'\n\n'}
                     <Text style={{ color: '#f87171', fontWeight: '800' }}>적색 2방울.</Text>{'\n'}

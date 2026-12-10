@@ -76,7 +76,7 @@ export function TornLetterPuzzle({ onSubmitAnswer, onSuccess }: TornLetterPuzzle
     };
 
     return (
-        <View className="w-full max-w-[390px] bg-slate-900 border-2 border-amber-900/80 rounded-2xl p-5 shadow-2xl items-center">
+        <View className="w-full max-w-[390px] bg-slate-900 border-2 border-amber-900/80 rounded-md p-5 shadow-2xl items-center">
             <View className="flex-row items-center gap-1.5 mb-1">
                 <Text className="text-base">{isCleared ? '🔓' : '✉️'}</Text>
                 <Text className="text-amber-400 font-black text-sm tracking-wider">

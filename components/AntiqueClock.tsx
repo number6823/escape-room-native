@@ -19,7 +19,7 @@ export const AntiqueClock: React.FC<AntiqueClockProps> = ({
     };
 
     return (
-        <View className="items-center justify-center p-6 bg-game-panel rounded-2xl border-2 border-game-border shadow-2xl">
+        <View className="items-center justify-center p-6 bg-game-panel rounded-md border-2 border-game-border shadow-2xl">
             {/* 앤티크 시계 외곽 원형 프레임 */}
             <Pressable
                 onPress={handlePress}

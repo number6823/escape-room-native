@@ -1,3 +1,4 @@
+import { Frame } from '@/components/Frame';
 import React, { useEffect, useMemo, useState } from 'react';
 import { View, Text, Pressable, Modal, ScrollView } from 'react-native';
 import { InventoryItem } from '@/types/gameType';
@@ -66,18 +67,8 @@ export function InventoryPanel({
         .filter((n) => n.clue?.clueTag);
 
     return (
-        <View
-            style={{
-                width: '100%',
-                maxWidth: 440,
-                backgroundColor: '#0a0d14',
-                borderWidth: 1,
-                borderColor: 'rgba(217,119,6,0.6)',
-                borderRadius: 20,
-                padding: 16,
-                maxHeight: compact ? 440 : 620,
-            }}
-        >
+        <Frame style={{ width: '100%', maxWidth: 440, maxHeight: compact ? 440 : 620 }}>
+        <View style={{ padding: 14 }}>
             {/* 헤더 */}
             <View className="flex-row items-center justify-between mb-3">
                 <View className="flex-row items-center gap-2">
@@ -124,7 +115,7 @@ export function InventoryPanel({
             </View>
 
             {inventory.length === 0 ? (
-                <View className="py-10 items-center justify-center bg-slate-900/50 rounded-xl border border-slate-800/80">
+                <View className="py-10 items-center justify-center bg-slate-900/50 rounded-md border border-slate-800/80">
                     <Text style={{ fontSize: 30, opacity: 0.4, marginBottom: 6 }}>🕸️</Text>
                     <Text style={{ color: '#94a3b8', fontSize: 13 }}>아직 획득한 물품이 없습니다.</Text>
                     <Text style={{ color: '#64748b', fontSize: 12, marginTop: 4 }}>
@@ -197,7 +188,7 @@ export function InventoryPanel({
                     </View>
 
                     {selectedItem && (
-                        <View className="bg-slate-900 border border-slate-700 rounded-xl p-4">
+                        <View className="bg-slate-900 border border-slate-700 rounded-md p-4">
                             <View className="flex-row items-center gap-3 pb-3 mb-3 border-b border-slate-800">
                                 <ItemIcon id={selectedItem.id} fallback={selectedItem.icon} size={40} />
                                 <View className="flex-1">
@@ -231,7 +222,7 @@ export function InventoryPanel({
                                         gameEffects.unlockSuccess();
                                         onUseItem(selectedItem);
                                     }}
-                                    className="mt-3 bg-emerald-700 border border-emerald-400 rounded-xl py-3 items-center active:opacity-90"
+                                    className="mt-3 bg-emerald-700 border border-emerald-400 rounded-md py-3 items-center active:opacity-90"
                                 >
                                     <Text style={{ color: 'white', fontWeight: '900', fontSize: 14 }}>
                                         🔓 {useLabel}
@@ -249,7 +240,7 @@ export function InventoryPanel({
             ) : (
                 <ScrollView showsVerticalScrollIndicator={false}>
                     {/* 코드 메모 */}
-                    <View className="bg-slate-950 border border-indigo-500/50 rounded-xl p-3 mb-3 items-center">
+                    <View className="bg-slate-950 border border-indigo-500/50 rounded-md p-3 mb-3 items-center">
                         <Text style={{ color: '#a5b4fc', fontSize: 11, fontWeight: '800', marginBottom: 6 }}>
                             최종 봉인 코드 메모
                         </Text>
@@ -280,7 +271,7 @@ export function InventoryPanel({
                     </View>
 
                     {notes.map(({ item, clue: c }) => (
-                        <View key={item.id} className="bg-slate-900 border border-slate-800 rounded-xl p-3 mb-2">
+                        <View key={item.id} className="bg-slate-900 border border-slate-800 rounded-md p-3 mb-2">
                             <Text style={{ color: '#f1f5f9', fontWeight: '800', fontSize: 13, marginBottom: 4 }}>
                                 {item.icon} {item.name}
                             </Text>
@@ -290,6 +281,7 @@ export function InventoryPanel({
                 </ScrollView>
             )}
         </View>
+        </Frame>
     );
 }
 

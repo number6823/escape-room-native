@@ -284,7 +284,7 @@ export default function DynamicRoomScreen() {
                         {isSolved && (
                             <Pressable
                                 className={cn(
-                                    'py-3 px-4 rounded-xl border items-center shadow-lg w-full active:opacity-90',
+                                    'py-3 px-4 rounded-md border items-center shadow-lg w-full active:opacity-90',
                                     isLocked
                                         ? 'bg-amber-950/95 border-amber-500'
                                         : 'bg-emerald-900/95 border-game-success'

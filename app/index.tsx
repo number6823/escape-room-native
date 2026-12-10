@@ -95,7 +95,7 @@ export default function ManorGateAuthScreen() {
             </View>
 
             {/* 강철 보안 인증 단말기 본체 */}
-            <View className="w-full max-w-sm bg-game-terminal rounded-2xl border-4 border-game-borderHard border-b-game-bg border-r-game-bg p-5 shadow-2xl">
+            <View className="w-full max-w-sm bg-game-terminal rounded-md border-4 border-game-borderHard border-b-game-bg border-r-game-bg p-5 shadow-2xl">
                 {/* 상단 모드 전환 탭 */}
                 <View className="flex-row mb-4 gap-2">
                     <Pressable

@@ -80,7 +80,7 @@ export function ChemicalMixPuzzle({ onSubmitAnswer, onSuccess }: ChemicalMixPuzz
     const fillPercent = Math.min(100, (total / 18) * 100);
 
     return (
-        <View className="w-full max-w-[380px] bg-slate-900 border-2 border-cyan-600/80 rounded-2xl p-5 shadow-2xl items-center">
+        <View className="w-full max-w-[380px] bg-slate-900 border-2 border-cyan-600/80 rounded-md p-5 shadow-2xl items-center">
             <View className="flex-row items-center gap-1.5 mb-1">
                 <Text className="text-base">{isCleared ? '🔓' : '⚗️'}</Text>
                 <Text className="text-cyan-400 font-black text-sm tracking-wider">시약 합성 장치</Text>
@@ -129,7 +129,7 @@ export function ChemicalMixPuzzle({ onSubmitAnswer, onSuccess }: ChemicalMixPuzz
                 {REAGENTS.map((reagent, i) => (
                     <View
                         key={reagent.key}
-                        className="flex-row items-center justify-between bg-slate-950 border border-slate-800 rounded-xl px-3 py-2"
+                        className="flex-row items-center justify-between bg-slate-950 border border-slate-800 rounded-md px-3 py-2"
                     >
                         <View className="flex-row items-center gap-2">
                             <View
@@ -176,7 +176,7 @@ export function ChemicalMixPuzzle({ onSubmitAnswer, onSuccess }: ChemicalMixPuzz
                 disabled={isCleared || isBusy}
                 onPress={handleSynthesize}
                 className={cn(
-                    'w-full py-3 rounded-xl items-center border',
+                    'w-full py-3 rounded-md items-center border',
                     isCleared
                         ? 'bg-emerald-700 border-emerald-400'
                         : 'bg-cyan-700 border-cyan-400 active:bg-cyan-600'

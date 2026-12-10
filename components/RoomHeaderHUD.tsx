@@ -21,7 +21,7 @@ export function RoomHeaderHUD({
     return (
         <View className="w-full flex-row items-center justify-between">
             {/* 좌측: 스테이지 & 방 제목 배지 */}
-            <View className="shrink mr-2 bg-slate-900/90 border border-slate-700/80 px-3 py-1.5 rounded-xl shadow-lg">
+            <View className="shrink mr-2 bg-slate-900/90 border border-slate-700/80 px-3 py-1.5 rounded-md shadow-lg">
                 <Text className="text-amber-500 text-[10px] font-black tracking-widest">
                     {stage}
                 </Text>
@@ -37,7 +37,7 @@ export function RoomHeaderHUD({
                     <Pressable
                         onPress={onExitGame}
                         accessibilityLabel="나가기"
-                        className="flex-row items-center bg-rose-950/80 border border-rose-600/80 px-2.5 py-1.5 rounded-xl active:opacity-75"
+                        className="flex-row items-center bg-rose-950/80 border border-rose-600/80 px-2.5 py-1.5 rounded-md active:opacity-75"
                     >
                         <Text className="text-rose-300 text-xs font-bold">🚪</Text>
                     </Pressable>
@@ -46,7 +46,7 @@ export function RoomHeaderHUD({
                 {/*  힌트 버튼 */}
                 <Pressable
                     onPress={onOpenHint}
-                    className="flex-row items-center bg-amber-950/80 border border-amber-600/80 px-2.5 py-1.5 rounded-xl active:opacity-75"
+                    className="flex-row items-center bg-amber-950/80 border border-amber-600/80 px-2.5 py-1.5 rounded-md active:opacity-75"
                 >
                     <Text className="text-amber-300 text-xs font-bold">💡 힌트</Text>
                 </Pressable>
@@ -54,7 +54,7 @@ export function RoomHeaderHUD({
                 {/*  소지품 인벤토리 버튼 */}
                 <Pressable
                     onPress={onOpenInventory}
-                    className="flex-row items-center bg-slate-900/90 border border-slate-700/80 px-2.5 py-1.5 rounded-xl active:opacity-75"
+                    className="flex-row items-center bg-slate-900/90 border border-slate-700/80 px-2.5 py-1.5 rounded-md active:opacity-75"
                 >
                     <Text className="text-xs mr-1">🎒</Text>
                     <Text className="text-slate-200 text-xs font-bold">소지품</Text>

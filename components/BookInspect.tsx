@@ -3,7 +3,7 @@ import { View, Text } from 'react-native';
 
 export function BookInspect() {
     return (
-        <View className="w-full max-w-[360px] bg-slate-900 border-2 border-amber-500/80 rounded-2xl p-5 shadow-2xl">
+        <View className="w-full max-w-[360px] bg-slate-900 border-2 border-amber-500/80 rounded-md p-5 shadow-2xl">
             <View className="flex-row items-center justify-between border-b border-slate-700 pb-2 mb-3">
                 <Text className="text-amber-400 font-black text-sm">
                     ✉️ 단서 : 어머니의 편지
@@ -11,7 +11,7 @@ export function BookInspect() {
                 <Text className="text-slate-400 text-[10px] font-mono">CLUE #02</Text>
             </View>
 
-            <View className="bg-slate-950 border border-slate-800 rounded-xl p-3.5 mb-2">
+            <View className="bg-slate-950 border border-slate-800 rounded-md p-3.5 mb-2">
                 <Text className="text-slate-200 text-xs leading-6">
                     &quot;우리 가족의 시간은 늘 같은 자리에 머물러 있단다.{'\n'}
                     처음 두 사람이 하나가 되던 날(<Text className="text-amber-400 font-bold">결혼</Text>),{'\n'}

@@ -1,6 +1,7 @@
 import React, { useEffect, useRef, useState } from 'react';
 import { View, Text, Animated, Platform } from 'react-native';
 import { SpeakerType } from '@/types/gameType';
+import { Frame } from '@/components/Frame';
 
 interface StoryDialogProps {
     speaker: string;
@@ -89,26 +90,22 @@ export function StoryDialog({ speaker, text, type, onComplete, index, total }: S
     }, [blinkAnim]);
 
     return (
-        <Animated.View
-            style={{
-                opacity: fadeAnim,
-                width: '100%',
-                backgroundColor: 'rgba(3,5,8,0.88)',
-                borderWidth: 1,
-                borderColor: 'rgba(148,163,184,0.25)',
-                borderLeftWidth: 3,
-                borderLeftColor: style.accent,
-                borderRadius: 14,
-                paddingHorizontal: 16,
-                paddingVertical: 14,
-            }}
-        >
+        <Animated.View style={{ opacity: fadeAnim, width: '100%' }}>
+            <Frame accent="rgba(176,138,72,0.32)">
+            <View
+                style={{
+                    borderLeftWidth: 3,
+                    borderLeftColor: style.accent,
+                    paddingHorizontal: 16,
+                    paddingVertical: 14,
+                }}
+            >
             <View style={{ flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 8 }}>
                 <View
                     style={{
                         paddingHorizontal: 8,
                         paddingVertical: 2,
-                        borderRadius: 6,
+                        borderRadius: 3,
                         borderWidth: 1,
                         backgroundColor: style.badgeBg,
                         borderColor: style.badgeBorder,
@@ -119,7 +116,7 @@ export function StoryDialog({ speaker, text, type, onComplete, index, total }: S
                     </Text>
                 </View>
                 {total && total > 1 && index !== undefined ? (
-                    <Text style={{ fontSize: 10, color: '#64748b', fontWeight: '700' }}>
+                    <Text style={{ fontSize: 10, color: '#8a7a5e', fontWeight: '700' }}>
                         {index + 1} / {total}
                     </Text>
                 ) : null}
@@ -139,11 +136,13 @@ export function StoryDialog({ speaker, text, type, onComplete, index, total }: S
 
             <View style={{ alignItems: 'flex-end', marginTop: 6, minHeight: 14 }}>
                 {done ? (
-                    <Animated.Text style={{ opacity: blinkAnim, fontSize: 10, color: '#94a3b8', fontWeight: '700' }}>
+                    <Animated.Text style={{ opacity: blinkAnim, fontSize: 10, color: '#a89878', fontWeight: '700' }}>
                         터치하여 계속 ▼
                     </Animated.Text>
                 ) : null}
             </View>
+                    </View>
+            </Frame>
         </Animated.View>
     );
 }
