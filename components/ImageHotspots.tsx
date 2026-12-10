@@ -41,16 +41,12 @@ export function ImageHotspots({ imageMap, hotspots, onPress }: ImageHotspotsProp
                             onPress={() => onPress(spot.targetModal)}
                             onHoverIn={() => setActiveId(spot.id)}
                             onHoverOut={() => setActiveId(null)}
-                            onPressIn={() => setActiveId(spot.id)}
-                            onPressOut={() => setActiveId(null)}
                             style={{
                                 position: 'absolute',
                                 left: offsetX + area.x * scale,
                                 top: offsetY + area.y * scale,
                                 width: area.width * scale,
                                 height: area.height * scale,
-                                borderRadius: 16,
-                                backgroundColor: activeId === spot.id ? 'rgba(253,230,138,0.08)' : 'transparent',
                             }}
                         >
                             {/* 마우스를 올리거나 누르는 동안에만 이름 표시 */}
