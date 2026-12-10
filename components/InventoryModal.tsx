@@ -241,8 +241,8 @@ export function InventoryPanel({
             ) : (
                 <ScrollView showsVerticalScrollIndicator={false}>
                     {/* 코드 메모 */}
-                    <View className="bg-slate-950 border border-indigo-500/50 rounded-md p-3 mb-3 items-center">
-                        <Text style={{ color: '#a5b4fc', fontSize: 11, fontWeight: '800', marginBottom: 6 }}>
+                    <View className="bg-slate-950 border border-amber-600/50 rounded-md p-3 mb-3 items-center">
+                        <Text style={{ color: '#e0b04a', fontSize: 11, fontWeight: '800', marginBottom: 6 }}>
                             최종 봉인 코드 메모
                         </Text>
                         <View className="flex-row gap-3">
@@ -256,7 +256,7 @@ export function InventoryPanel({
                                         borderWidth: 1,
                                         alignItems: 'center',
                                         justifyContent: 'center',
-                                        borderColor: d ? '#818cf8' : '#334155',
+                                        borderColor: d ? '#e0b04a' : '#334155',
                                         backgroundColor: d ? 'rgba(49,46,129,0.5)' : '#0f172a',
                                     }}
                                 >

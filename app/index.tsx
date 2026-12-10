@@ -149,7 +149,7 @@ export default function ManorGateAuthScreen() {
                     <Text
                         className={cn(
                             'text-xs font-bold font-mono',
-                            isError ? 'text-game-danger' : 'text-game-cyan'
+                            isError ? 'text-game-danger' : 'text-game-gold'
                         )}
                     >
                         {statusMsg}
@@ -173,7 +173,7 @@ export default function ManorGateAuthScreen() {
                                     className="w-12 h-12 bg-game-panel rounded-md border border-game-border border-b-4 border-b-game-bg items-center justify-center active:border-b"
                                     onPress={() => rotateDial(i)}
                                 >
-                                    <Text className="text-game-cyan text-lg font-black">
+                                    <Text className="text-game-gold text-lg font-black">
                                         {dialValues[i]}
                                     </Text>
                                     <Text className="text-slate-500 text-[9px]">회전 ↻</Text>

@@ -69,12 +69,12 @@ export function EndingModal({ visible, gameRecord, onClose }: EndingModalProps) 
     return (
         <Modal visible={visible} transparent animationType="fade">
             <View className="flex-1 bg-black/95 items-center justify-center p-4">
-                <View className="w-full max-w-[420px] bg-slate-950 border-2 border-indigo-600/80 rounded-md p-5 shadow-2xl">
+                <View className="w-full max-w-[420px] bg-slate-950 border-2 border-amber-700/80 rounded-md p-5 shadow-2xl">
 
                     {/* 상단 뱃지 & 헤더 */}
                     <View className="items-center mb-3">
-                        <View className="bg-indigo-950 border border-indigo-500/80 px-3.5 py-1 rounded-full mb-1.5">
-                            <Text className="text-indigo-300 text-[10px] font-mono font-bold tracking-widest">
+                        <View className="bg-amber-950 border border-amber-600/80 px-3.5 py-1 rounded-full mb-1.5">
+                            <Text className="text-amber-200 text-[10px] font-mono font-bold tracking-widest">
                                 MISSION COMPLETE : 탈출 성공
                             </Text>
                         </View>
@@ -122,8 +122,8 @@ export function EndingModal({ visible, gameRecord, onClose }: EndingModalProps) 
                             <View className="h-[1px] border-b border-dashed border-slate-600 my-1" />
 
                             <View className="flex-row justify-between items-center">
-                                <Text className="text-indigo-300 font-bold text-xs">최종 공식 인정 기록</Text>
-                                <Text className="text-indigo-300 font-mono text-base font-black">
+                                <Text className="text-amber-200 font-bold text-xs">최종 공식 인정 기록</Text>
+                                <Text className="text-amber-200 font-mono text-base font-black">
                                     {formatSeconds(totalSec)}
                                 </Text>
                             </View>
@@ -131,14 +131,14 @@ export function EndingModal({ visible, gameRecord, onClose }: EndingModalProps) 
                     </View>
 
                     {/* 핵심 시나리오 마무리 질문 */}
-                    <Text className="text-indigo-400 text-xs font-bold italic text-center mb-4">
+                    <Text className="text-amber-400 text-xs font-bold italic text-center mb-4">
                         &quot;탈출해야 했던 것은 저택이었을까, 아니면 나 자신이었을까?&quot;
                     </Text>
 
                     {/* 메인 화면 이동 버튼 */}
                     <Pressable
                         onPress={handleExitToTitle}
-                        className="w-full py-3.5 bg-indigo-600 rounded-md items-center active:bg-indigo-500 shadow-lg"
+                        className="w-full py-3.5 bg-amber-700 rounded-md items-center active:bg-amber-600 shadow-lg"
                     >
                         <Text className="text-white text-xs font-black tracking-wider">
                             진실을 마주하고 저택을 떠나기 [메인으로]

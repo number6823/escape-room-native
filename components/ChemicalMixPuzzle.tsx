@@ -81,10 +81,10 @@ export function ChemicalMixPuzzle({ onSubmitAnswer, onSuccess }: ChemicalMixPuzz
     const fillPercent = Math.min(100, (total / 18) * 100);
 
     return (
-        <View className="w-full max-w-[380px] bg-slate-900 border-2 border-cyan-600/80 rounded-md p-5 shadow-2xl items-center">
+        <View className="w-full max-w-[380px] bg-slate-900 border-2 border-amber-700/80 rounded-md p-5 shadow-2xl items-center">
             <View className="flex-row items-center gap-1.5 mb-1">
-                <Glyph name={isCleared ? 'lock-open-outline' : 'flask-outline'} size={18} color="#38bdf8" />
-                <Text className="text-cyan-400 font-black text-sm tracking-wider">시약 합성 장치</Text>
+                <Glyph name={isCleared ? 'lock-open-outline' : 'flask-outline'} size={18} color="#e0b04a" />
+                <Text className="text-amber-400 font-black text-sm tracking-wider">시약 합성 장치</Text>
             </View>
 
             <Text
@@ -103,8 +103,8 @@ export function ChemicalMixPuzzle({ onSubmitAnswer, onSuccess }: ChemicalMixPuzz
                     height: 112,
                     borderRadius: 18,
                     borderWidth: 3,
-                    borderColor: '#475569',
-                    backgroundColor: '#0b1220',
+                    borderColor: '#6b5532',
+                    backgroundColor: '#120d09',
                     overflow: 'hidden',
                     justifyContent: 'flex-end',
                     marginBottom: 14,
@@ -116,7 +116,7 @@ export function ChemicalMixPuzzle({ onSubmitAnswer, onSuccess }: ChemicalMixPuzz
                         position: 'absolute',
                         top: 8,
                         alignSelf: 'center',
-                        color: '#94a3b8',
+                        color: '#a8946e',
                         fontSize: 11,
                         fontWeight: '700',
                     }}
@@ -153,7 +153,7 @@ export function ChemicalMixPuzzle({ onSubmitAnswer, onSuccess }: ChemicalMixPuzz
                             </Pressable>
                             <Text
                                 style={{
-                                    color: '#67e8f9',
+                                    color: '#f0cf85',
                                     fontSize: 20,
                                     fontWeight: '900',
                                     width: 22,
@@ -180,7 +180,7 @@ export function ChemicalMixPuzzle({ onSubmitAnswer, onSuccess }: ChemicalMixPuzz
                     'w-full py-3 rounded-md items-center border',
                     isCleared
                         ? 'bg-emerald-700 border-emerald-400'
-                        : 'bg-cyan-700 border-cyan-400 active:bg-cyan-600'
+                        : 'bg-amber-800 border-amber-400 active:bg-amber-700'
                 )}
             >
                 <Text style={{ color: 'white', fontWeight: '900', fontSize: 14 }}>
