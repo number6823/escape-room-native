@@ -69,7 +69,7 @@ export function InventoryPanel({
 
     return (
         <Frame style={{ width: '100%', maxWidth: 440, maxHeight: compact ? 440 : 620 }}>
-        <View style={{ padding: 14 }}>
+        <View style={{ padding: 14, flexShrink: 1, minHeight: 0 }}>
             {/* 헤더 */}
             <View className="flex-row items-center justify-between mb-3">
                 <View className="flex-row items-center gap-2">
@@ -124,7 +124,7 @@ export function InventoryPanel({
                     </Text>
                 </View>
             ) : tab === 'ITEMS' ? (
-                <ScrollView showsVerticalScrollIndicator={false}>
+                <ScrollView showsVerticalScrollIndicator={false} style={{ flexShrink: 1, minHeight: 0 }}>
                     {/* 가로 스크롤 대신 줄바꿈 격자: 소지품이 한눈에 다 보이고, 많아지면 아래로 늘어난다 */}
                     <View style={{ flexDirection: 'row', flexWrap: 'wrap', gap: 8, paddingBottom: 12 }}>
                         {inventory.map((item) => {
@@ -239,7 +239,7 @@ export function InventoryPanel({
                     )}
                 </ScrollView>
             ) : (
-                <ScrollView showsVerticalScrollIndicator={false}>
+                <ScrollView showsVerticalScrollIndicator={false} style={{ flexShrink: 1, minHeight: 0 }}>
                     {/* 코드 메모 */}
                     <View className="bg-slate-950 border border-amber-600/50 rounded-md p-3 mb-3 items-center">
                         <Text style={{ color: '#e0b04a', fontSize: 11, fontWeight: '800', marginBottom: 6 }}>

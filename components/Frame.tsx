@@ -28,6 +28,9 @@ export function Frame({ children, style, accent }: FrameProps) {
         >
             <View
                 style={{
+                    // 바깥에 maxHeight 가 있으면 안쪽도 줄어들어야 스크롤이 생긴다
+                    flexShrink: 1,
+                    minHeight: 0,
                     borderWidth: 1,
                     borderColor: accent ?? 'rgba(176,138,72,0.32)',
                     borderRadius: 2,

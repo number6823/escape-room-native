@@ -1,5 +1,5 @@
 import React, { useEffect, useRef, useState } from 'react';
-import { View, Text, Animated, Platform } from 'react-native';
+import { View, Text, Animated, Platform, Pressable } from 'react-native';
 import { SpeakerType } from '@/types/gameType';
 import { Frame } from '@/components/Frame';
 
@@ -12,6 +12,8 @@ interface StoryDialogProps {
     /** 현재 대사 위치 표시용 (선택) */
     index?: number;
     total?: number;
+    /** 대사가 모두 나온 뒤에 터치하면 호출 */
+    onPress?: () => void;
 }
 
 const TYPE_STYLE: Record<
@@ -53,7 +55,7 @@ const TYPE_STYLE: Record<
 const CHAR_DELAY_MS = 28;
 const useNative = Platform.OS !== 'web';
 
-export function StoryDialog({ speaker, text, type, onComplete, index, total }: StoryDialogProps) {
+export function StoryDialog({ speaker, text, type, onComplete, index, total, onPress }: StoryDialogProps) {
     const style = TYPE_STYLE[type] ?? TYPE_STYLE.MONOLOGUE;
     const [shown, setShown] = useState(0);
     const done = shown >= text.length;
@@ -89,7 +91,17 @@ export function StoryDialog({ speaker, text, type, onComplete, index, total }: S
         return () => loop.stop();
     }, [blinkAnim]);
 
+    // 타이핑 중 터치는 전체 문장 보기, 다 나온 뒤 터치는 다음 대사
+    const handlePress = () => {
+        if (!done) {
+            setShown(text.length);
+            return;
+        }
+        onPress?.();
+    };
+
     return (
+        <Pressable onPress={handlePress} style={{ width: '100%' }} className="active:opacity-90">
         <Animated.View style={{ opacity: fadeAnim, width: '100%' }}>
             <Frame accent="rgba(176,138,72,0.32)">
             <View
@@ -144,5 +156,6 @@ export function StoryDialog({ speaker, text, type, onComplete, index, total }: S
                     </View>
             </Frame>
         </Animated.View>
+        </Pressable>
     );
 }

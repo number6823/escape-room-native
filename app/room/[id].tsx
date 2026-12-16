@@ -1,6 +1,7 @@
 import React, { useState, useEffect } from 'react';
 import { View, Text, Pressable, Alert, Platform } from 'react-native';
-import { useLocalSearchParams, useRouter } from 'expo-router';
+import { Redirect, useLocalSearchParams, useRouter } from 'expo-router';
+import { tokenStorage } from '@/utils/tokenStorage';
 import { RoomBackdrop } from '@/components/RoomBackdrop';
 import { ROOM_BACKGROUNDS, ROOM_IMAGE_MAPS } from '@/constants/roomAssets';
 import { KEY_ITEMS } from '@/constants/itemData';
@@ -64,7 +65,7 @@ const FALLBACK_HINTS: Record<number, { level: number; content: string; penalty: 
     ],
 };
 
-export default function DynamicRoomScreen() {
+function DynamicRoomScreen() {
     const router = useRouter();
     const { id, gameRecordId } = useLocalSearchParams<{ id: string; gameRecordId?: string }>();
     const currentRoomId = Number(id) || 1;
@@ -299,15 +300,14 @@ export default function DynamicRoomScreen() {
                             </Pressable>
                         )}
 
-                        <Pressable onPress={handleDialogPress} className="active:opacity-90">
-                            <StoryDialog
-                                speaker={roomConfig.scripts[scriptStep]?.speaker || ''}
-                                text={roomConfig.scripts[scriptStep]?.text || ''}
-                                type={roomConfig.scripts[scriptStep]?.type || 'MEMORY'}
-                                index={scriptStep}
-                                total={roomConfig.scripts.length}
-                            />
-                        </Pressable>
+                        <StoryDialog
+                            speaker={roomConfig.scripts[scriptStep]?.speaker || ''}
+                            text={roomConfig.scripts[scriptStep]?.text || ''}
+                            type={roomConfig.scripts[scriptStep]?.type || 'MEMORY'}
+                            index={scriptStep}
+                            total={roomConfig.scripts.length}
+                            onPress={handleDialogPress}
+                        />
                     </View>
                 </View>
 
@@ -353,4 +353,17 @@ export default function DynamicRoomScreen() {
             </View>
         </View>
     );
+}
+
+// 로그인 토큰이 없으면 첫 화면으로 돌려보낸다
+export default function GuardedRoomScreen() {
+    const [hasToken, setHasToken] = useState<boolean | null>(null);
+
+    useEffect(() => {
+        tokenStorage.getToken().then((token) => setHasToken(!!token));
+    }, []);
+
+    if (hasToken === null) return null;
+    if (!hasToken) return <Redirect href="/" />;
+    return <DynamicRoomScreen />;
 }

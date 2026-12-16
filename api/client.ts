@@ -4,7 +4,7 @@ import { getBaseUrl } from './baseUrl';
 
 export const apiClient = axios.create({
     baseURL: getBaseUrl(),
-    timeout: 5000,
+    timeout: 120000, // 무료 서버가 잠에서 깨는 시간까지 기다린다
     headers: {
         'Content-Type': 'application/json',
     },
